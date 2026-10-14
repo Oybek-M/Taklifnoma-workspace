@@ -1,0 +1,4 @@
+* text=auto eol=lf
+
+# Git hooks must keep LF endings on every machine.
+tools/hooks/* text eol=lf

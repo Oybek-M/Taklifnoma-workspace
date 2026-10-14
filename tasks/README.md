@@ -4,23 +4,21 @@ Har bir `T-xxx-*.md` fayli implementator model uchun to'liq, mustaqil prompt. Pr
 
 ## Qanday ishga tushiriladi
 
-**Claude Code (Sonnet 5.5):**
-1. `C:\Users\Oybek\Documents\Projects programming\Custom\Taklifnoma` papkasida **yangi sessiya** oching (workspace ildizi — shunda `CLAUDE.md` va `AGENTS.md` avtomatik yuklanadi).
-2. Model: Sonnet 5.5, effort vazifada ko'rsatilgandek (Medium yoki High).
-3. Xabar: `tasks/T-001-bootstrap.md vazifasini bajar`
+**Asosiy yo'l — Gemini CLI (Gemini 3.8 Flash).** Claude tokenlari tejaladi.
+1. Terminalda workspace ildiziga o'ting: `cd "C:\Users\Oybek\Documents\Projects programming\Custom\Taklifnoma"`. Shunda `GEMINI.md` → `AGENTS.md` avtomatik yuklanadi.
+2. `gemini` ni ishga tushiring va `/model` orqali Flash'ni tanlang.
+3. Xabar yozing, masalan: `@tasks/T-002-ci.md vazifasini bajar`
 
-**Gemini CLI (Gemini 3.8 Flash):**
-1. Terminalda `cd "C:\Users\Oybek\Documents\Projects programming\Custom\Taklifnoma"` buyrug'ini bering, keyin `gemini` ni ishga tushiring va `/model` orqali Flash'ni tanlang.
-2. Xabar: `@tasks/T-002-ci.md vazifasini bajar`
+**Muqobil yo'l — Claude Code (Sonnet 5.5).** Shu papkada yangi sessiya oching va effort'ni vazifada ko'rsatilgandek tanlang. Xabar ham xuddi shunday: `tasks/T-xxx-....md vazifasini bajar`.
 
-**Tugagach:** shu Opus sessiyasiga qayting va `T-001 tayyor, review qil` deb yozing. Men hisobotni (`tasks/reports/`) va kodni tekshiraman, keyin keyingi vazifani beraman.
+**Tugagach:** Opus sessiyasiga qaytib, `T-xxx tayyor, review qil` deb yozing. Opus hisobotni (`tasks/reports/`) va kodni tekshiradi, keyin keyingi vazifani beradi.
 
 ## Indeks
 
 | ID | Vazifa | Bosqich | Implementator | Bog'liqlik | Holat |
 |---|---|---|---|---|---|
-| T-001 | Code repo skeleti (monorepo, Nuxt×2, kit, .NET 10, compose, hook'lar, GitHub) | H0 | Sonnet 5.5 · High | — | **tayyor** |
-| T-002 | CI (GitHub Actions), litsenziya va secret tekshiruvi, Dependabot | H0 | Sonnet 5.5 · Medium yoki Gemini 3.8 Flash | T-001 | **tayyor** |
+| T-001 | Code repo skeleti (monorepo, Nuxt×2, kit, .NET 10, compose, hook'lar, GitHub) | H0 | Sonnet 5.5 · High | — | ✅ **bajarildi**, review o'tdi (2026-10-15) |
+| T-002 | CI (GitHub Actions), litsenziya va secret tekshiruvi, Dependabot, xUnit v3 | H0 | Gemini 3.8 Flash (yoki Sonnet 5.5 · Medium) | T-001 | **tayyor, ishga tushirish kutilmoqda** |
 | T-010… | H1 vazifalari (sxema, kit, bo'limlar, API, public SSR, deploy) | H1 | — | T-001, T-002 | T-001/T-002 review'dan keyin yoziladi |
 
 ## Hisobot shabloni (`tasks/reports/T-xxx.md`)

@@ -1,9 +1,9 @@
 # Loyiha holati va davom ettirish yo'riqnomasi
 
-> **Oxirgi yangilanish:** 2026-10-14.
+> **Oxirgi yangilanish:** 2026-10-15.
 > **Nom:** Taklifnoma. **Domen (hozircha):** `taklif.2007.uz`, studio — `app.taklif.2007.uz`.
-> **Workspace:** `C:\Users\Oybek\Documents\Projects programming\Custom\Taklifnoma` (private, hech qachon public bo'lmaydi).
-> **Kod:** `...\Custom\Taklifnoma\code\` — alohida repo. T-001 vazifasida yaratiladi.
+> **Workspace:** `C:\Users\Oybek\Documents\Projects programming\Custom\Taklifnoma` → private repo [Oybek-M/Taklifnoma-workspace](https://github.com/Oybek-M/Taklifnoma-workspace). Hech qachon public bo'lmaydi.
+> **Kod:** `...\Custom\Taklifnoma\code\` → private repo [Oybek-M/Taklifnoma](https://github.com/Oybek-M/Taklifnoma). Keyinchalik public bo'ladi.
 > **Har bir yangi sessiya shu fayldan boshlanadi va shu fayl yangilanishi bilan tugaydi.**
 
 ## Loyiha nima?
@@ -23,8 +23,27 @@ To'y va boshqa marosimlar uchun elektron taklifnoma **generatori** (SaaS). Har b
 - [x] Implementatorlar uchun qoidalar: `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`
 - [x] Git hook'lar: `tools/hooks/`. Ular AI izlarini va workspace fayllarini kod repo'siga o'tkazmaydi, sinovdan o'tkazilgan
 - [x] Vazifalar tizimi: `tasks/README.md` va H0 promptlari **T-001** (skelet), **T-002** (CI)
-- [ ] **Keyingi qadam:** T-001 ni Sonnet 5.5 (High) da bajarish → Opus review → T-002
+- [x] **T-001 bajarildi** (Sonnet 5.5 High, 2026-10-15) va Opus review'dan o'tdi. Kod skeleti tayyor, barcha tekshiruvlar yashil, ikkala repo private holda push qilingan. Hisobot: `tasks/reports/T-001.md`
+- [ ] **Keyingi qadam:** T-002 (CI) ni **Gemini CLI** da bajarish → Opus review → H1 promptlari
 - [ ] Oybek: DNS yozuvlarini qo'shish (pastda)
+
+### T-001 review xulosasi (2026-10-15)
+
+**Qabul qilingan og'ishlar:**
+- TypeScript `~6.0` da qoldi. TS 7 da JS compiler API yo'q, `vue-tsc` esa unga muhtoj. Dependabot TS major yangilanishini T-002 da e'tiborsiz qoldiradi.
+- `UseAuthorization` va `AllowedHosts` olib tashlangan. Auth H2 da qaytadi.
+- pnpm build-script'lari (esbuild, unrs-resolver, vue-demi) ataylab rad etilgan.
+
+**T-002 ga o'tkazilgan ishlar:**
+- xUnit v2 → v3.
+- Litsenziya istisnolari:
+  - `lightningcss` — MPL-2.0, faqat build vaqtida ishlatiladi;
+  - `vaul-vue` — npm'da litsenziya ko'rsatilmagan, upstream repo MIT.
+- Linux'da nitro `cache-driver.mjs` ogohlantirishi bor-yo'qligini tekshirish.
+
+**H1 ga eslatma:** public ilovaning `robots.txt` fayli hozir hammasiga ruxsat beradi. Taklifnoma sahifalari `noindex` bo'lishi kerak (shaxsiy ma'lumot). Bu public SSR vazifasida hal qilinadi.
+
+**Hali ko'rib tekshirilmagan:** studio ichidagi `KitHello` vizual tekshirilmagan, chunki dev server ishga tushirilmadi.
 
 ## Kelishilgan qarorlar
 
@@ -41,7 +60,7 @@ To'y va boshqa marosimlar uchun elektron taklifnoma **generatori** (SaaS). Har b
 | Nom va domen | Taklifnoma. `taklif.2007.uz` (`taklifnoma.uz` va o'xshash 7 ta domen band). Domen konfiguratsiyada turadi |
 | Kod tili | Ingliz (kod, izohlar, commit'lar). Workspace hujjatlari o'zbekcha |
 | **AI izlari** | Hech qayerda yo'q: commit va PR'larda attribution yo'q, AI fayllari faqat private workspace'da. Hook'lar buni majburiy tekshiradi |
-| Ish taqsimoti | **Opus 5.5 Max** — logika, reja, promptlar, review. **Sonnet 5.5** (Medium/High) yoki **Gemini 3.8 Flash** — implementatsiya |
+| Ish taqsimoti | **Opus 5.5 Max** — logika, reja, promptlar, review. Implementatsiya **asosan Gemini 3.8 Flash** (Gemini CLI) da, Claude tokenlarini tejash uchun (2026-10-15). Muqobili — Sonnet 5.5 (Medium/High) |
 
 ## Oybek qiladigan qo'l ishlari
 
@@ -73,7 +92,7 @@ To'y va boshqa marosimlar uchun elektron taklifnoma **generatori** (SaaS). Har b
 ## Keyingi sessiyada
 
 1. Shu faylni o'qish.
-2. T-001 bajarilgan bo'lsa: `tasks/reports/T-001.md` va `code/` ni review qilish. Muammo bo'lsa, tuzatish vazifasini yozish. Hammasi joyida bo'lsa, T-002 ni ishga tushirishni aytish.
+2. T-002 bajarilgan bo'lsa: `tasks/reports/T-002.md`, PR va CI natijasini review qilish. Muammo bo'lsa, tuzatish vazifasini yozish.
 3. H1 vazifa promptlarini yozish (T-010…), quyidagi ketma-ketlikda:
    - sxema;
    - kit asoslari;
