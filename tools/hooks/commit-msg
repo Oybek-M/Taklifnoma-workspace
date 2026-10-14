@@ -1,0 +1,13 @@
+#!/bin/sh
+# Rejects commit messages that carry tool attribution or AI-tool mentions.
+# Install: cp tools/hooks/commit-msg code/.git/hooks/commit-msg
+
+# Ignore git's comment lines and everything below the scissors line (git commit -v).
+body=$(sed -e '/^# -* >8 -*$/,$d' -e '/^#/d' "$1")
+
+if printf '%s\n' "$body" | grep -Eiq 'co-authored-by|generated (with|by)|claude|anthropic|gemini|openai|chatgpt|copilot'; then
+  echo "commit-msg hook: the message contains attribution or an AI-tool mention." >&2
+  echo "Remove it and commit again (see AGENTS.md section 2.1)." >&2
+  exit 1
+fi
+exit 0

@@ -1,0 +1,12 @@
+#!/bin/sh
+# Blocks workspace-only files from entering the product repository.
+# Install: cp tools/hooks/pre-commit code/.git/hooks/pre-commit
+
+bad=$(git diff --cached --name-only --diff-filter=ACR | grep -Ei '(^|/)(AGENTS|CLAUDE|GEMINI)\.md$|(^|/)\.claude/|(^|/)\.gemini/|(^|/)tasks/reports/|(^|/)\.env$|(^|/)\.env\.(local|production|development)$')
+
+if [ -n "$bad" ]; then
+  echo "pre-commit hook: these files must not be committed to the product repository:" >&2
+  printf '  %s\n' $bad >&2
+  exit 1
+fi
+exit 0

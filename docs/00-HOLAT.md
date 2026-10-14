@@ -1,0 +1,104 @@
+# Loyiha holati va davom ettirish yo'riqnomasi
+
+> **Oxirgi yangilanish:** 2026-10-14.
+> **Nom:** Taklifnoma. **Domen (hozircha):** `taklif.2007.uz`, studio — `app.taklif.2007.uz`.
+> **Workspace:** `C:\Users\Oybek\Documents\Projects programming\Custom\Taklifnoma` (private, hech qachon public bo'lmaydi).
+> **Kod:** `...\Custom\Taklifnoma\code\` — alohida repo. T-001 vazifasida yaratiladi.
+> **Har bir yangi sessiya shu fayldan boshlanadi va shu fayl yangilanishi bilan tugaydi.**
+
+## Loyiha nima?
+
+To'y va boshqa marosimlar uchun elektron taklifnoma **generatori** (SaaS). Har bir taklifnoma `https://taklif.2007.uz/<slug>` manzilida ishlaydi.
+
+- Foydalanuvchi ro'yxatdan o'tadi, gibrid konstruktorda taklifnoma yasaydi va publish qiladi.
+- Bitta taklifnoma **auditoriya guruhlariga** bo'linadi: har bir guruh faqat o'z tadbirlarini ko'radi va o'z linkini oladi.
+- Har bir taklifnomaning o'z dashboardi bor. Super-admin (Oybek) butun tizimni boshqaradi.
+- **Birinchi real foydalanish:** akamning to'yi. Sana hali aniq emas (~noyabr oxiri). Taklifnoma to'ydan ~1 hafta oldin yuboriladi, **eng kechi ~22-noyabr**.
+
+## Hozirgi holat
+
+- [x] Talablar, tadqiqot (372 manba), tadqiqot xulosasi, bosh reja
+- [x] **Qarorlar tasdiqlandi** (2026-10-14): ADR-001…015 — [02-REJA.md](02-REJA.md), 24-bo'lim
+- [x] VPS tekshirildi (faqat o'qish uchun) — 02-REJA, 18.1-bo'lim
+- [x] Implementatorlar uchun qoidalar: `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`
+- [x] Git hook'lar: `tools/hooks/`. Ular AI izlarini va workspace fayllarini kod repo'siga o'tkazmaydi, sinovdan o'tkazilgan
+- [x] Vazifalar tizimi: `tasks/README.md` va H0 promptlari **T-001** (skelet), **T-002** (CI)
+- [ ] **Keyingi qadam:** T-001 ni Sonnet 5.5 (High) da bajarish → Opus review → T-002
+- [ ] Oybek: DNS yozuvlarini qo'shish (pastda)
+
+## Kelishilgan qarorlar
+
+| Mavzu | Qaror |
+|---|---|
+| Stack | .NET 10 API + Nuxt 4 (public SSR + studio SPA) + PostgreSQL 18 (alohida konteyner) |
+| Studio UI | Nuxt UI 4 |
+| Konstruktor | Gibrid, imkon qadar hamma narsa sozlanadigan (L1–L5 zinapoyasi) |
+| Tadbirlar | Nahor oshi, nikoh, kechki to'y, qiz oshi/fotiha va boshqalar. Konstruktorda tanlanadi |
+| **Auditoriya guruhlari** | Bitta taklifnoma — bir nechta "versiya". Har bir odamga u qatnashadigan tadbirlar ko'rinadigan link yuboriladi (02-REJA, 11.1) |
+| Kirish | Email+parol, Google, Telegram. SMS keyin |
+| Tillar | uz-Latn, uz-Cyrl, ru, en (interfeysda ham, taklifnomada ham) |
+| Premium | Avval qo'lda (so'rov → tasdiqlash, muddat, promo-kod), keyin Payme/Click |
+| Nom va domen | Taklifnoma. `taklif.2007.uz` (`taklifnoma.uz` va o'xshash 7 ta domen band). Domen konfiguratsiyada turadi |
+| Kod tili | Ingliz (kod, izohlar, commit'lar). Workspace hujjatlari o'zbekcha |
+| **AI izlari** | Hech qayerda yo'q: commit va PR'larda attribution yo'q, AI fayllari faqat private workspace'da. Hook'lar buni majburiy tekshiradi |
+| Ish taqsimoti | **Opus 5.5 Max** — logika, reja, promptlar, review. **Sonnet 5.5** (Medium/High) yoki **Gemini 3.8 Flash** — implementatsiya |
+
+## Oybek qiladigan qo'l ishlari
+
+1. **DNS** (2007.uz boshqariladigan panelda): ikkita A yozuvi qo'shing — `taklif.2007.uz` → `109.199.108.248` va `app.taklif.2007.uz` → `109.199.108.248`. H1 deploy'idan oldin (~25-oktabrgacha) kerak.
+2. **T-001 ni ishga tushirish:** yo'riqnoma [tasks/README.md](../tasks/README.md) da.
+3. **Keyinroq (H2):**
+   - Google OAuth client;
+   - Telegram bot (BotFather, login uchun);
+   - email provayder hisobi.
+
+## Ochiq savollar
+
+1. **Akamning to'yi tafsilotlari** (H1 uchun, ~25-oktabrgacha kerak):
+   - har bir tadbirning vaqti va joyi (manzil, mo'ljal, xarita linki);
+   - guruhlar: kim qaysi tadbirga taklif qilinadi;
+   - tillar;
+   - RSVP kerakmi;
+   - rasmlar ochiq turadimi;
+   - musiqa;
+   - shaxsiy murojaat matni.
+2. **Email provayder** (H2): Brevo yoki Resend (bepul tarif), yoki o'z SMTP'ingiz.
+3. **Musiqa kutubxonasi:** treklar qayerdan olinadi (litsenziyali yoki CC0, buyurtma qilingan milliy cholg'u ijrolari)?
+4. **Tariflar** (keyinroq): bepul tarif cheklovlari va link muddati (02-REJA, 12.2).
+5. **Litsenziya** (public qilishdan oldin): AGPL-3.0 tavsiya qilinadi.
+6. **Ehson** (xotira marosimi) taklifnomalari qo'llab-quvvatlanadimi?
+7. **Launch'da** ro'yxatdan o'tish hamma uchun ochiq bo'ladimi yoki faqat taklif bo'yicha?
+8. **Huquqiy** (launch'dan oldin): shaxsiy ma'lumotlar (qonun No. 1125) va mualliflik huquqi bo'yicha advokat bilan qisqa maslahat.
+
+## Keyingi sessiyada
+
+1. Shu faylni o'qish.
+2. T-001 bajarilgan bo'lsa: `tasks/reports/T-001.md` va `code/` ni review qilish. Muammo bo'lsa, tuzatish vazifasini yozish. Hammasi joyida bo'lsa, T-002 ni ishga tushirishni aytish.
+3. H1 vazifa promptlarini yozish (T-010…), quyidagi ketma-ketlikda:
+   - sxema;
+   - kit asoslari;
+   - bo'limlar;
+   - API va DB (guruhlar bilan);
+   - public SSR;
+   - staging deploy.
+
+## Yon topilmalar (bu loyihaga tegishli emas)
+
+- **iBOS:**
+  - .NET 8 ning supporti **2026-11-10** da tugaydi → .NET 10 ga ko'chirishni rejalashtirish kerak.
+  - AutoMapper 16 litsenziyasi (15-versiyadan beri tijoriy yoki RPL-1.5) — shartlarini tekshirish kerak.
+- **VPS:**
+  - **6001-port** (dotnet) internetga ochiq va UFW'da ruxsat etilgan. Ataylab qilinganmi, tekshirish kerak.
+  - **Watchtower** boshqa konteynerlarni ham avtomatik yangilaydi, jumladan test-platform'ning `postgres:16` bazasini. Bu kutilmagan restart xavfini tug'diradi.
+
+## Hujjatlar xaritasi
+
+| Fayl | Mazmuni |
+|---|---|
+| `docs/00-HOLAT.md` | Shu fayl: holat, qarorlar, savollar, keyingi qadamlar |
+| [01-TADQIQOT-XULOSA.md](01-TADQIQOT-XULOSA.md) | Tadqiqot xulosasi |
+| [02-REJA.md](02-REJA.md) | Bosh reja: arxitektura, DB, konstruktor, guruhlar, bosqichlar, ADR |
+| `docs/research/01…07` | Xom tadqiqot natijalari (inglizcha) |
+| `AGENTS.md` | Implementatorlar uchun qoidalar (inglizcha) |
+| `tasks/` | Vazifa promptlari va hisobotlar |
+| `tools/hooks/` | Git hook'lar (AI izlari va workspace fayllarini to'sadi) |
