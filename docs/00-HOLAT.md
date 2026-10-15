@@ -190,3 +190,4 @@ Oybek loyihani to'liq boshqarishni Opus'ga topshirdi ("o'zing bilib-bilib ishni 
 - [x] T-012 (tema, presetlar, shriftlar, ornamentlar) va T-020 (API poydevori: EF Core, sxema, .NET validator, auditoriya filtri) promptlari yozildi.
 - [ ] T-012 (frontend, `code/`) va T-020 (backend, `code-api/`) Sonnet subagent'larida **parallel** ishga tushirildi.
 - [x] T-013 (renderer, registr, cover, musiqa, statik bo'limlar, `/__preview` va 4 preset skrinshoti) va T-021 (auth MVP) promptlari yozildi. Ular T-012 va T-020 dan keyin ishga tushadi.
+- [x] T-022 (invitations API: draft/If-Match, publish, slug, public snapshot) prompti yozildi.
