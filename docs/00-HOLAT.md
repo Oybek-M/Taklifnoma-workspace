@@ -172,3 +172,18 @@ To'y va boshqa marosimlar uchun elektron taklifnoma **generatori** (SaaS). Har b
 | `AGENTS.md` | Implementatorlar uchun qoidalar (inglizcha) |
 | `tasks/` | Vazifa promptlari va hisobotlar |
 | `tools/hooks/` | Git hook'lar (AI izlari va workspace fayllarini to'sadi) |
+
+## Avtonom rejim (2026-10-16 tun, Oybek uxlayapti)
+
+Oybek loyihani to'liq boshqarishni Opus'ga topshirdi ("o'zing bilib-bilib ishni qilaver"). Har bir qadam shu bo'limga yozib boriladi, shunda sessiya limiti tugasa ham ish yo'qolmaydi.
+
+**Tartib:**
+1. Opus promptlarni yozadi.
+2. Implementatsiyani Sonnet subagent bajaradi, chunki Gemini'ni ishga tushiradigan odam yo'q.
+3. Opus review qiladi, shu yerga yozadi va push qiladi.
+
+**Jurnal:**
+- [x] `AGENTS.md` yangilandi:
+  - §2.6: dev server va dev DB uchun ruxsat;
+  - §6.7: parallel worktree'lar uchun merge tartibi;
+  - workspace `.gitignore` ga `/code-api/` qo'shildi.

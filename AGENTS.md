@@ -40,6 +40,11 @@ Taklifnoma/                  <- PRIVATE planning workspace (never published). Yo
 6. **No servers, no deploys.**
    - Don't start long-running processes (dev servers, `docker compose up`, watchers) unless the task explicitly allows it.
    - Builds, tests, typechecks and `docker compose config` are fine.
+   - **Exception — visual UI checks:** you may briefly start `pnpm dev:public`, `pnpm dev:studio` or `nuxt preview` to take screenshots (for example with Playwright). Rules:
+     - take a few targeted screenshots only, with no long logs or DOM dumps;
+     - stop the server as soon as you are done;
+     - save the screenshots under `tasks/reports/img/T-xxx/` in the workspace, never in `code/`.
+   - `docker compose up` of the **dev database** is allowed only when a task needs it, for example for API integration tests. Docker Desktop must be running.
    - Never touch the production VPS.
    - Never force-push.
    - Never rewrite published history.
@@ -140,10 +145,20 @@ code/
 7. **Merge gate.** Nothing reaches `main` until the checks have passed:
    - **With GitHub Actions:** open a PR and merge only when every CI job is green.
    - **No-Actions mode** (current since 2026-10-15; Actions is disabled on the account):
-     1. Work on a `task/T-xxx-...` branch.
-     2. `pnpm -C code verify` must end with `PASSED`.
-     3. Squash-merge locally into `main`: `git switch main && git merge --squash <branch> && git commit -m "<conventional message>"`.
-     4. Push `main` and delete the branch.
-     5. Paste the verify summary into the report.
+     1. Work on a `task/T-xxx-...` branch, in the worktree the task names (`code/` for the frontend track, `code-api/` for the backend track).
+     2. When the work is done, integrate it from inside that worktree (`<wt>` = `code` or `code-api`):
+        ```
+        git -C <wt> fetch origin
+        git -C <wt> rebase origin/main            # resolve conflicts if any
+        pnpm -C <wt> verify                       # must end with PASSED
+        git -C <wt> reset --soft origin/main
+        git -C <wt> commit -m "<conventional message>"
+        git -C <wt> push origin HEAD:main          # if rejected: start again from fetch
+        ```
+     3. Delete the task branch.
+        - In `code/`: `git switch main && git pull --ff-only`.
+        - In `code-api/`: `git switch --detach origin/main`.
+     4. Paste the verify summary into the report.
+     - **Never check out `main` in two worktrees at once.** Never force-push.
    - Never merge only "because it works" without one of these gates.
 8. Finish with a short summary: what was done, what was not, and anything the owner must do by hand.
