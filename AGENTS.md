@@ -137,4 +137,5 @@ code/
 4. Write the report to `tasks/reports/T-xxx.md` using the template in `tasks/README.md`.
 5. Commit the code in `code/` (no attribution, see §2.1).
 6. Commit and push the workspace only if the task says so.
-7. Finish with a short summary: what was done, what was not, and anything the owner must do by hand.
+7. **Never merge a pull request whose CI checks have not run and passed.** If CI cannot run, for example because GitHub Actions is unavailable, leave the PR open, stop, and report it. Merging "because it works locally" is not allowed.
+8. Finish with a short summary: what was done, what was not, and anything the owner must do by hand.

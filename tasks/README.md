@@ -18,7 +18,8 @@ Har bir `T-xxx-*.md` fayli implementator model uchun to'liq, mustaqil prompt. Pr
 | ID | Vazifa | Bosqich | Implementator | Bog'liqlik | Holat |
 |---|---|---|---|---|---|
 | T-001 | Code repo skeleti (monorepo, Nuxt×2, kit, .NET 10, compose, hook'lar, GitHub) | H0 | Sonnet 5.5 · High | — | ✅ **bajarildi**, review o'tdi (2026-10-15) |
-| T-002 | CI (GitHub Actions), litsenziya va secret tekshiruvi, Dependabot, xUnit v3 | H0 | Gemini 3.8 Flash (yoki Sonnet 5.5 · Medium) | T-001 | **tayyor, ishga tushirish kutilmoqda** |
+| T-002 | CI (GitHub Actions), litsenziya va secret tekshiruvi, Dependabot, xUnit v3 | H0 | Gemini 3.8 Flash | T-001 | ✅ **bajarildi**, review o'tdi (2026-10-15). CI hali GitHub'da ishlamagan: akkauntda Actions o'chiq |
+| T-003 | CI tuzatishlari (gitleaks butun tarix bo'yicha, Dependabot compose, SPDX) va CI'ning birinchi haqiqiy ishga tushishi | H0 | Gemini 3.8 Flash | T-002, **Actions yoqilgan bo'lishi** | **tayyor**, Actions yoqilishini kutmoqda |
 | T-010… | H1 vazifalari (sxema, kit, bo'limlar, API, public SSR, deploy) | H1 | — | T-001, T-002 | T-001/T-002 review'dan keyin yoziladi |
 
 ## Hisobot shabloni (`tasks/reports/T-xxx.md`)
