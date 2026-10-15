@@ -31,7 +31,7 @@ Har bir `T-xxx-*.md` fayli implementator model uchun to'liq, mustaqil prompt. Pr
 
 | ID | Vazifa | Bog'liqlik |
 |---|---|---|
-| T-012 | Tema token'lari → CSS o'zgaruvchilari, 4 ta preset, shrift registri (Fontsource, qamrov testi), 2 ta ornament | T-010 |
+| T-012 ✅ | Tema token'lari → CSS o'zgaruvchilari, 4 ta preset, shrift registri (Fontsource, qamrov testi), 2 ta ornament | T-010 |
 | T-013 | `defineSection` registri (inspector uchun maydon ta'riflari bilan), `InvitationRenderer`, cover, musiqa pleyeri, statik bo'limlar | T-011, T-012 |
 | T-014 | Interaktiv bo'limlar: RSVP formasi, tilaklar devori, galereya. API klienti tashqaridan beriladi | T-013 |
 | T-020 | API poydevori: EF Core, migratsiyalar, hujjat validatsiyasi va auditoriya filtri (.NET port, o'sha fixture'lar bilan) | T-010 |

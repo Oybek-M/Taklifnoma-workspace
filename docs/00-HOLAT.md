@@ -200,3 +200,10 @@ Oybek loyihani to'liq boshqarishni Opus'ga topshirdi ("o'zing bilib-bilib ishni 
   - `code/` (branch `task/T-012-theme-fonts`): `src/theme/`, scriptlar, testlar, `registry.v1.json`.
   - `code-api/` (branch `task/T-020-api-foundation`): domain/entities, persistence, `Documents/`, `.config/`.
 - Gemini shu ishdan davom etadi: avval mavjud fayllarni spec bilan solishtiradi, keyin yetishmaganini qo'shadi.
+- [x] **T-012 qabul qilindi** (Opus review, 2026-10-16). `origin/main` = `c7ef971`.
+  - Kit testlari: 243/243.
+  - Kontrast talablari bajarildi; preset ranglari o'zgartirilmagan.
+  - 7 ta shriftning hammasi uz-Latn (ʻ ʼ), uz-Cyrl va ru harflarini to'liq qamraydi; bu fontkit bilan o'lchab tasdiqlangan.
+  - Drift testi bor. AI izi yo'q.
+  - Kichik eslatma (blok emas): ornamentlar oddiyroq geometrik. T-013 skrinshotlaridan keyin kerak bo'lsa boyitiladi.
+  - Keyingi qadam: T-013 (renderer) Gemini'da.
