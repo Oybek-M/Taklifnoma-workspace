@@ -39,7 +39,15 @@ To'y va boshqa marosimlar uchun elektron taklifnoma **generatori** (SaaS). Har b
   - `pnpm verify` 14 qadamdan iborat. Barcha qadamlar har safar yuradi, oxirida xulosa chiqadi. Gate yiqilishi ham isbotlangan.
   - Faqat gitleaks qadami o'tkazib yuborilmoqda, chunki u o'rnatilmagan. Ixtiyoriy: `winget install Gitleaks.Gitleaks`.
   - T-002 branch'i tozalangan.
-- [ ] **T-010** Gemini'da bajarilmoqda, undan keyin **T-011**.
+- [x] **T-010 bajarildi va review'dan o'tdi** (2026-10-15, commit `8037d00`).
+  - Fayl tuzilmasi spec bilan bir xil.
+  - Sxemada `z.object`, `.default`, `.transform`, `.refine` va `nullable` yo'q. Spec'dagi 16 ta xato kodining hammasi bor.
+  - 20 ta invalid fixture har bir xato kodini va 6 ta `DOC_SCHEMA` holatini qamraydi.
+  - Auditoriya fixture'lari tayyor: `men`, `women`, `colleagues`. Bu .NET (T-020) bilan umumiy kontrakt.
+  - 9 ta faylda 51 ta test bor, drift testi ishlaydi, `verify` PASSED, AI izi yo'q.
+  - Review faqat o'qish bilan qilindi (`origin/main`). Testlarni lokal qayta yurgizmadim, chunki o'sha papkada T-011 ishlayapti.
+  - **Kichik eslatma (shoshilinch emas):** JSON Schema hajmi 142 KB. Sababi — `localized()` har joyda qayta yoyilgan. Keyinroq `z.toJSONSchema(..., { reused: 'ref' })` bilan `$defs` ga chiqarib, hajmni kamaytirish mumkin. Fayl o'zgargani uchun drift testini yangilash kerak bo'ladi. T-020 uchun hozirgi holati yetarli.
+- [ ] **T-011** Gemini'da bajarilmoqda.
 - [ ] **Keyingi sessiyada (Opus):**
   1. T-010 va T-011 review.
   2. `AGENTS.md` ni yangilash:
