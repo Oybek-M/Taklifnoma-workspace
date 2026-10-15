@@ -34,7 +34,8 @@ To'y va boshqa marosimlar uchun elektron taklifnoma **generatori** (SaaS). Har b
   - Gemini T-003 ning birinchi variantini ishga tushirgan edi: Actions o'chiqligini ko'rib, to'g'ri to'xtagan va hech narsani o'zgartirmagan.
 - [ ] **T-003** (`pnpm verify` va review tuzatishlari) tayyor, Gemini'da ishga tushiriladi.
 - [ ] **T-004** (GitHub CI) to'xtatib qo'yilgan, Actions yoqilsa ishga tushadi.
-- [ ] **Keyingi qadam (Opus):** H1 promptlari (T-010…).
+- [x] H1 promptlari boshlandi (2026-10-15): **T-010** (hujjat sxemasi) va **T-011** (matn, sana va link util'lari) tayyor. H1 yo'l xaritasi `tasks/README.md` da.
+- [ ] **Gemini'da ishga tushirish tartibi:** T-003 → T-010 → T-011. Keyin Opus review qiladi va T-012/T-013/T-020 ni yozadi.
 - [ ] Oybek: DNS yozuvlarini qo'shish. Actions'ni yoqish ixtiyoriy (pastda)
 
 ### T-001 review xulosasi (2026-10-15)

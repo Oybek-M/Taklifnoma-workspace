@@ -95,6 +95,7 @@ Replace the "Checks" command list with `pnpm verify` and one sentence saying wha
    git -C code branch -D task/T-003-local-verify
    ```
 5. Run `pnpm -C code verify` once more on `main`.
+6. **Cleanup from T-002:** the branch `task/T-002-ci` still exists, both locally and on `origin`. Run `git -C code diff main origin/task/T-002-ci --stat`. If it shows only differences that are already on `main` through the squash merge, delete the branch locally and remotely: `git -C code branch -D task/T-002-ci` and `git -C code push origin --delete task/T-002-ci`. If the diff shows anything that is not on `main`, keep the branch and report it.
 
 ## 3. Report
 
