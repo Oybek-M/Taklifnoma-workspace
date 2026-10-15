@@ -192,3 +192,4 @@ Oybek loyihani to'liq boshqarishni Opus'ga topshirdi ("o'zing bilib-bilib ishni 
 - [x] T-013 (renderer, registr, cover, musiqa, statik bo'limlar, `/__preview` va 4 preset skrinshoti) va T-021 (auth MVP) promptlari yozildi. Ular T-012 va T-020 dan keyin ishga tushadi.
 - [x] T-022 (invitations API: draft/If-Match, publish, slug, public snapshot) prompti yozildi.
 - [x] T-023 (RSVP/tilaklar API + moderatsiya) prompti yozildi.
+- [x] T-014 (RSVP/tilaklar bo'limlari, services kontrakti) prompti yozildi.
