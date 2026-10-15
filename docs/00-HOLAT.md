@@ -193,3 +193,10 @@ Oybek loyihani to'liq boshqarishni Opus'ga topshirdi ("o'zing bilib-bilib ishni 
 - [x] T-022 (invitations API: draft/If-Match, publish, slug, public snapshot) prompti yozildi.
 - [x] T-023 (RSVP/tilaklar API + moderatsiya) prompti yozildi.
 - [x] T-014 (RSVP/tilaklar bo'limlari, services kontrakti) prompti yozildi.
+
+### 2026-10-16 — Subagent'lar to'xtatildi
+- Oybek talabi bo'yicha T-012 va T-020 Sonnet subagent'lari to'xtatildi. Implement endi faqat Gemini CLI orqali bajariladi (Oybek ishga tushiradi, Opus review qiladi).
+- Qolgan commit qilinmagan ish:
+  - `code/` (branch `task/T-012-theme-fonts`): `src/theme/`, scriptlar, testlar, `registry.v1.json`.
+  - `code-api/` (branch `task/T-020-api-foundation`): domain/entities, persistence, `Documents/`, `.config/`.
+- Gemini shu ishdan davom etadi: avval mavjud fayllarni spec bilan solishtiradi, keyin yetishmaganini qo'shadi.
