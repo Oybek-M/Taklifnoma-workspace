@@ -47,7 +47,15 @@ To'y va boshqa marosimlar uchun elektron taklifnoma **generatori** (SaaS). Har b
   - 9 ta faylda 51 ta test bor, drift testi ishlaydi, `verify` PASSED, AI izi yo'q.
   - Review faqat o'qish bilan qilindi (`origin/main`). Testlarni lokal qayta yurgizmadim, chunki o'sha papkada T-011 ishlayapti.
   - **Kichik eslatma (shoshilinch emas):** JSON Schema hajmi 142 KB. Sababi — `localized()` har joyda qayta yoyilgan. Keyinroq `z.toJSONSchema(..., { reused: 'ref' })` bilan `$defs` ga chiqarib, hajmni kamaytirish mumkin. Fayl o'zgargani uchun drift testini yangilash kerak bo'ladi. T-020 uchun hozirgi holati yetarli.
-- [ ] **T-011** Gemini'da bajarilmoqda.
+- [x] **T-011 bajarildi va review'dan o'tdi** (2026-10-15, commit `7d4314b`).
+  - Spec'dagi barcha fayllar test bilan bor: `text/`, `datetime/`, `bindings/`, `links/`; `.ics` uchun snapshot test ham bor.
+  - Kit kodida `Intl` va `toLocale*` ishlatilmagan.
+  - Yangi runtime dependency yo'q, faqat `zod`.
+  - `pickText` zanjiri spec bo'yicha 5 qadamdan iborat, `defaultLocale` ham kiritilgan.
+  - Qiyin transliteratsiya juftliklari (`Yo'ldosh`, `Is'hoq` va boshqalar) ikkala yo'nalishda bor. 94/94 juftlik o'tadi.
+  - 136 ta yangi test, kit bo'yicha jami 187 ta. `verify` PASSED, AI izi yo'q.
+  - Review faqat o'qish bilan qilindi (`origin/main`).
+- [ ] **Keyingi qadam (Opus):** "Keyingi sessiyada" ro'yxatining 2–4-bandlari: `AGENTS.md` ni yangilash, keyin T-012, T-013 va T-020 promptlarini yozish.
 - [ ] **Keyingi sessiyada (Opus):**
   1. T-010 va T-011 review.
   2. `AGENTS.md` ni yangilash:
