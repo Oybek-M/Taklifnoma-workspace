@@ -626,6 +626,59 @@ Usullar: lazy hydration (`hydrate-on-visible`, `hydrate-never`), bo'limlar alohi
 - **"Avval renderer"** strategiyasi saqlanadi: editor kechiksa ham, taklifnoma JSON orqali yasaladi.
 
 > **Kritik yo'l (to'y uchun):** H0 → H1 → H2'ning publish qismi. H3–H5 kechiksa ham, to'y taklifnomasiga ta'sir qilmaydi.
+>
+> ⚠️ **2026-10-15 dagi qayta rejalash** (pastdagi 22.1) H1–H3 tartibini almashtiradi: endi **editor birinchi o'rinda**.
+
+### 22.1 Qayta rejalash (2026-10-15): editor birinchi o'rinda
+
+**Yangi vaziyat** (Oybek javoblari, `private/toy-malumotlari.md`):
+- **Taklifnoma:**
+  - faqat **bitta tadbir** uchun: nahor oshi, uyda (hovlida);
+  - faqat uz-Latn tilida;
+  - rasm yo'q;
+  - RSVP bor;
+  - tilaklar devori bor, tilaklar oldindan tasdiqlanadi;
+  - bismillah yo'q.
+- **Oybek taklifnomani o'zi, editor orqali yasaydi.** Bu endi asosiy maqsad. JSON import yo'li bekor qilinadi. Zaxira yo'l sifatida editor ichida super-admin uchun "JSON rejimi" bo'ladi.
+- **Yuborish:** 20-noyabr. Demak editor va publish **~7-noyabrgacha** ishlashi kerak, shunda yasash, real qurilmalarda test qilish va tuzatishlar uchun ~10 kun qoladi.
+- **DNS** (`taklif`, `app.taklif`) 2026-10-15 da qo'shildi va tekshirildi.
+
+**Yangi kritik yo'l** (vazifalar `tasks/README.md` da):
+1. **Kit (renderer):**
+   - T-010 sxema, T-011 util'lar;
+   - T-012 tema, shriftlar va presetlar;
+   - T-013 registr (inspector uchun maydon ta'riflari bilan), renderer, cover, musiqa pleyeri va statik bo'limlar;
+   - T-014 RSVP, tilaklar, galereya.
+2. **API MVP:**
+   - T-020 DB va hujjat validatsiyasi (.NET'ga port qilinadi, o'sha fixture'lar bilan);
+   - T-021 auth MVP: email+parol, faqat taklif bo'yicha, super-admin env'dan seed qilinadi;
+   - T-022 invitations API: draft autosave `If-Match` bilan, publish, slug;
+   - T-023 RSVP va tilaklar: public va egasi uchun moderatsiya;
+   - T-024 media: rasm va audio upload.
+3. **Studio (editor MVP):**
+   - T-050 shell: login, ro'yxat, yangi taklifnoma;
+   - T-051 editor yadrosi: Pinia+immer, undo/redo, autosave, canvas, bo'limlar ro'yxati;
+   - T-052 inspector: tadbir, joy, xarita, RSVP sozlamalari;
+   - T-053 tema va musiqa panellari;
+   - T-054 publish, ulashish va JSON rejimi;
+   - T-055 RSVP ro'yxati va tilaklar moderatsiyasi.
+4. **Public va deploy:** T-030 public SSR, T-040 deploy, T-041 statik zaxira.
+
+**Muddatlar (maqsad):**
+- **15–20 okt:** T-010…T-013 va T-020.
+- **20–27 okt:** T-014, T-021…T-024, T-030 va **T-040**. ~27-oktabrda public sahifa jonli bo'ladi.
+- **27-okt – 7-noy:** T-050…T-055. **E1 (~7-noy):** Oybek editor orqali taklifnoma yasab, publish qila oladi.
+- **7–17-noy:** Oybek taklifnomani yasaydi. Real qurilmalar matritsasi, backup/restore mashqi va tuzatishlar.
+- **20-noy:** yuborish.
+
+**To'ydan keyinga yoki parallel ishga suriladi:**
+- Google va Telegram login, ochiq ro'yxatdan o'tish;
+- plan'lar va premium;
+- to'liq super-admin dashboardi;
+- guruhlar UI'si (sxema va API mos holda qoladi);
+- wizard, shablonlar galereyasi, Custom bo'lim;
+- mobil editor'ning to'liq UX'i;
+- analitika.
 
 ### H0 — Tayyorgarlik (14–17 okt) → vazifalar T-001, T-002
 - [x] Ochiq savollarga javob olish, ADR'larni tasdiqlash (2026-10-14)

@@ -35,7 +35,15 @@ To'y va boshqa marosimlar uchun elektron taklifnoma **generatori** (SaaS). Har b
 - [ ] **T-003** (`pnpm verify` va review tuzatishlari) tayyor, Gemini'da ishga tushiriladi.
 - [ ] **T-004** (GitHub CI) to'xtatib qo'yilgan, Actions yoqilsa ishga tushadi.
 - [x] H1 promptlari boshlandi (2026-10-15): **T-010** (hujjat sxemasi) va **T-011** (matn, sana va link util'lari) tayyor. H1 yo'l xaritasi `tasks/README.md` da.
-- [ ] **Gemini'da ishga tushirish tartibi:** T-003 → T-010 → T-011. Keyin Opus review qiladi va T-012/T-013/T-020 ni yozadi.
+- [ ] **Gemini'da ishga tushirish tartibi:** T-003 → T-010 → T-011 (ular hozir bajarilmoqda). Keyin Opus review qiladi va T-012/T-013/T-020 ni yozadi.
+- [x] **DNS** (`taklif`, `app.taklif` → 109.199.108.248) qo'shildi va tekshirildi (2026-10-15).
+- [x] **To'y ma'lumotlari** `private/toy-malumotlari.md` da (git'ga tushmaydi).
+  - Bitta tadbir: nahor oshi, uyda. Link `taklif.2007.uz/umrbek`. Faqat uz-Latn.
+  - RSVP bor, tilaklar oldindan tasdiqlanadi.
+  - Rasm yo'q, bismillah yo'q.
+  - Yuborish: 20-noyabr.
+- [x] **Qayta rejalash (2026-10-15): editor birinchi o'rinda** (02-REJA §22.1). Oybek taklifnomani editor orqali o'zi yasaydi. E1 ~7-noyabr.
+- [x] **Ruxsat (2026-10-15):** UI'ni vizual tekshirish uchun dev server ishga tushirsa bo'ladi. Shart: tokenni tejash, bir nechta skrinshot, ishdan keyin to'xtatish. `AGENTS.md` §2.6 T-013 bilan birga yangilanadi.
 - [ ] Oybek: DNS yozuvlarini qo'shish. Actions'ni yoqish ixtiyoriy (pastda)
 
 ### T-001 review xulosasi (2026-10-15)
@@ -80,7 +88,7 @@ To'y va boshqa marosimlar uchun elektron taklifnoma **generatori** (SaaS). Har b
    - So'ng GitHub'dan kelgan xatlarni va repo'ning Actions sahifasidagi banner'ni ko'ring.
    - Sabab topilmasa, [support.github.com](https://support.github.com) ga murojaat qiling: "Actions has been disabled for this user".
    - Bu cheklov akkauntdagi barcha repo'larga ta'sir qiladi.
-1. **DNS** (2007.uz boshqariladigan panelda): ikkita A yozuvi qo'shing — `taklif.2007.uz` → `109.199.108.248` va `app.taklif.2007.uz` → `109.199.108.248`. H1 deploy'idan oldin (~25-oktabrgacha) kerak.
+1. ~~**DNS**~~ ✅ 2026-10-15 da qo'shildi (aHOST paneli).
 2. **T-001 ni ishga tushirish:** yo'riqnoma [tasks/README.md](../tasks/README.md) da.
 3. **Keyinroq (H2):**
    - Google OAuth client;

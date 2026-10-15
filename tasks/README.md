@@ -24,21 +24,29 @@ Har bir `T-xxx-*.md` fayli implementator model uchun to'liq, mustaqil prompt. Pr
 | T-010 | Hujjat sxemasi v1 (Zod 4), semantik validatsiya, JSON Schema eksporti, auditoriya filtri, golden hujjatlar | H1 | Gemini 3.8 Flash (yoki Sonnet 5.5 · High) | T-003 | **tayyor** |
 | T-011 | Kit util'lari: transliteratsiya, sana (Toshkent), bog'lamalar, xarita va kalendar (`.ics`) | H1 | Gemini 3.8 Flash | T-010 | **tayyor** |
 
-**H1 ning keyingi vazifalari** (T-010/T-011 review'idan keyin yoziladi, M1 = 31-oktabr):
+**Editor-first yo'l xaritasi** (qayta rejalash 2026-10-15, `docs/02-REJA.md` §22.1). Vazifalar oldingisining review'idan keyin yoziladi. Maqsad: **E1 ~7-noyabr**, yuborish **20-noyabr**.
 
 | ID | Vazifa | Bog'liqlik |
 |---|---|---|
-| T-012 | Tema token'lari → CSS o'zgaruvchilari, 2 ta preset (biri to'y uchun), shrift registri (Fontsource, qamrov testi) | T-010 |
-| T-013 | `defineSection` registri, `InvitationRenderer`, cover va musiqa pleyeri, matn va tadbir bo'limlari | T-011, T-012 |
-| T-014 | Interaktiv bo'limlar: galereya (lightbox), RSVP formasi, tilaklar devori | T-013 |
-| T-020 | API va DB: EF Core migratsiyalari, JSON Schema validatsiyasi, auditoriya filtri (o'sha fixture'lar bilan), public endpointlar, rate limit | T-010 |
-| T-021 | Admin CLI: JSON import (hujjat + guruhlar + rasmlar) → draft → publish, OG rasm | T-020 |
-| T-022 | Media: rasm import va NetVips variantlari, musiqa kutubxonasi (1–3 trek) | T-020 |
-| T-030 | Public SSR `/<slug>`: `?g=`, `?to=`, til, OG, `noindex`, swr kesh, 404, `.ics` route | T-013, T-020 |
-| T-040 | Staging deploy: compose, Nginx, TLS, deploy skripti, backup | T-030, DNS |
+| T-012 | Tema token'lari → CSS o'zgaruvchilari, 4 ta preset, shrift registri (Fontsource, qamrov testi), 2 ta ornament | T-010 |
+| T-013 | `defineSection` registri (inspector uchun maydon ta'riflari bilan), `InvitationRenderer`, cover, musiqa pleyeri, statik bo'limlar | T-011, T-012 |
+| T-014 | Interaktiv bo'limlar: RSVP formasi, tilaklar devori, galereya. API klienti tashqaridan beriladi | T-013 |
+| T-020 | API poydevori: EF Core, migratsiyalar, hujjat validatsiyasi va auditoriya filtri (.NET port, o'sha fixture'lar bilan) | T-010 |
+| T-021 | Auth MVP: email+parol, faqat taklif bo'yicha, super-admin seed, cookie, antiforgery, rate limit | T-020 |
+| T-022 | Invitations API: yaratish, slug, draft autosave (`If-Match`), publish/unpublish, versiyalar, public snapshot | T-021 |
+| T-023 | RSVP va tilaklar API: public yozish (rate limit, honeypot), egasi uchun ro'yxat va moderatsiya | T-022 |
+| T-024 | Media: rasm (NetVips variantlari) va audio upload, egasi tekshiruvi | T-021 |
+| T-030 | Public SSR `/<slug>`: OG, `noindex`, swr kesh, 404, `.ics` route | T-013, T-022 |
+| T-040 | Deploy: compose, Nginx, TLS, deploy skripti, backup | T-030 |
 | T-041 | Statik zaxira HTML | T-030 |
+| T-050 | Studio shell: login, taklifnomalar ro'yxati, yangi taklifnoma | T-021 |
+| T-051 | Editor yadrosi: Pinia+immer, undo/redo, autosave, canvas, bo'limlar ro'yxati | T-013, T-022, T-050 |
+| T-052 | Inspector: avtomatik formalar, tadbir/joy/xarita, RSVP sozlamalari | T-051 |
+| T-053 | Tema va musiqa panellari | T-051, T-024 |
+| T-054 | Publish, ulashish (link, QR), super-admin JSON rejimi | T-051 |
+| T-055 | RSVP ro'yxati va tilaklar moderatsiyasi | T-023, T-050 |
 
-Xavfsizlikka oid vazifalar (T-020, T-021, T-040) majburiy ravishda Opus review'dan o'tadi. Ular uchun Sonnet 5.5 (High) tavsiya qilinadi, lekin qaysi model ishlashini Oybek tanlaydi.
+Xavfsizlikka oid vazifalar (T-020…T-024, T-040) majburiy ravishda Opus review'dan o'tadi. Ular uchun Sonnet 5.5 (High) tavsiya qilinadi, lekin qaysi model ishlashini Oybek tanlaydi. Kit va studio vazifalari Gemini uchun mos. Docker kerak bo'ladigan vazifalarda (T-020 dan boshlab) Docker Desktop yoqilgan bo'lishi kerak.
 
 ## Hisobot shabloni (`tasks/reports/T-xxx.md`)
 
