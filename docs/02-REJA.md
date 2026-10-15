@@ -560,7 +560,9 @@ Usullar: lazy hydration (`hydrate-on-visible`, `hydrate-never`), bo'limlar alohi
   - TLS (certbot).
 - **Server:** UFW, fail2ban, Postgres faqat localhost'da tinglaydi, unattended-upgrades.
 - **CI** (GitHub Actions): `dotnet build/test`, `vitest`, `vue-tsc`, ESLint, Playwright smoke, OpenAPI diff, litsenziya skaneri (npm va NuGet), gitleaks.
+  - **Actions'siz rejim** (2026-10-15 dan, akkauntda Actions o'chiq): xuddi shu tekshiruvlar lokal `pnpm verify` buyrug'i bilan bajariladi. Bu merge darvozasi (`AGENTS.md` §6.7). Actions yoqilsa, CI o'zi ishlay boshlaydi (T-004).
 - **CD:** image'lar GHCR'ga (private) push qilinadi → SSH orqali `docker compose pull && up -d`. EF migratsiyalari alohida qadamda, oldidan backup olinadi. Health endpointlar: `/health/live`, `/health/ready`.
+  - **Actions'siz variant:** VPS'ning o'zida `git pull` (read-only deploy key) → `docker compose build` → `up -d`. VPS resursi (3 vCPU, 7.8 GB) build uchun yetadi. Staging deploy vazifasi shu variantdan boshlanadi.
 - **Backup:** har kecha `pg_dump` (keyinroq WAL arxivlash) va media fayllar restic/rclone bilan server tashqarisiga. **To'ydan oldin restore mashqi qilinadi.**
 - **Monitoring:** Uptime Kuma, Serilog fayllarga, alertlar Telegram'ga.
 - **Latency:** Oybekdan VPS'gacha ~121 ms. Media sekin ochilsa, Cloudflare (CDN) ulanadi.

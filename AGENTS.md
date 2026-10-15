@@ -137,5 +137,13 @@ code/
 4. Write the report to `tasks/reports/T-xxx.md` using the template in `tasks/README.md`.
 5. Commit the code in `code/` (no attribution, see §2.1).
 6. Commit and push the workspace only if the task says so.
-7. **Never merge a pull request whose CI checks have not run and passed.** If CI cannot run, for example because GitHub Actions is unavailable, leave the PR open, stop, and report it. Merging "because it works locally" is not allowed.
+7. **Merge gate.** Nothing reaches `main` until the checks have passed:
+   - **With GitHub Actions:** open a PR and merge only when every CI job is green.
+   - **No-Actions mode** (current since 2026-10-15; Actions is disabled on the account):
+     1. Work on a `task/T-xxx-...` branch.
+     2. `pnpm -C code verify` must end with `PASSED`.
+     3. Squash-merge locally into `main`: `git switch main && git merge --squash <branch> && git commit -m "<conventional message>"`.
+     4. Push `main` and delete the branch.
+     5. Paste the verify summary into the report.
+   - Never merge only "because it works" without one of these gates.
 8. Finish with a short summary: what was done, what was not, and anything the owner must do by hand.

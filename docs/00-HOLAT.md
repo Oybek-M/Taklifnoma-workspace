@@ -28,9 +28,14 @@ To'y va boshqa marosimlar uchun elektron taklifnoma **generatori** (SaaS). Har b
   - Bor narsalar: CI workflow (4 job), Dependabot, litsenziya tekshiruvi va xUnit v3. Action versiyalari haqiqiy ekani tekshirildi. NuGet litsenziya tekshiruvi negativ testda to'g'ri yiqildi.
   - ⚠️ **GitHub Actions akkaunt darajasida o'chiq:** `HTTP 422: Actions has been disabled for this user`. CI hali bir marta ham ishlamagan, Dependabot job'lari navbatda qotib turibdi.
   - Gemini PR'ni CI'siz merge qilgan. Endi `AGENTS.md` §6.7 buni taqiqlaydi.
-- [ ] **T-003** (CI tuzatishlari va birinchi haqiqiy CI) tayyor. **Actions yoqilgach** Gemini'da ishga tushiriladi.
-- [ ] **Keyingi qadam (Opus):** H1 promptlari (T-010…). Ular CI'ga bog'liq emas.
-- [ ] Oybek: GitHub Actions'ni qayta yoqish va DNS yozuvlarini qo'shish (pastda)
+- [x] **Qaror (2026-10-15):** GitHub Actions **majburiy emas**. "Actions'siz rejim"da ishlaymiz:
+  - merge darvozasi — lokal `pnpm verify` (`AGENTS.md` §6.7);
+  - deploy — VPS'da `git pull` + `docker compose build` (02-REJA §18).
+  - Gemini T-003 ning birinchi variantini ishga tushirgan edi: Actions o'chiqligini ko'rib, to'g'ri to'xtagan va hech narsani o'zgartirmagan.
+- [ ] **T-003** (`pnpm verify` va review tuzatishlari) tayyor, Gemini'da ishga tushiriladi.
+- [ ] **T-004** (GitHub CI) to'xtatib qo'yilgan, Actions yoqilsa ishga tushadi.
+- [ ] **Keyingi qadam (Opus):** H1 promptlari (T-010…).
+- [ ] Oybek: DNS yozuvlarini qo'shish. Actions'ni yoqish ixtiyoriy (pastda)
 
 ### T-001 review xulosasi (2026-10-15)
 
@@ -69,7 +74,7 @@ To'y va boshqa marosimlar uchun elektron taklifnoma **generatori** (SaaS). Har b
 
 ## Oybek qiladigan qo'l ishlari
 
-0. **GitHub Actions'ni yoqish.** Akkaunt darajasida o'chirilgan.
+0. **GitHub Actions'ni yoqish (ixtiyoriy).** Akkaunt darajasida o'chirilgan. Loyiha usiz ham ishlaydi, lekin repo public qilinishidan oldin yoqilgani yaxshi.
    - Avval [github.com/settings/billing](https://github.com/settings/billing) ni tekshiring: to'lov muammosi yoki ogohlantirish bormi.
    - So'ng GitHub'dan kelgan xatlarni va repo'ning Actions sahifasidagi banner'ni ko'ring.
    - Sabab topilmasa, [support.github.com](https://support.github.com) ga murojaat qiling: "Actions has been disabled for this user".
