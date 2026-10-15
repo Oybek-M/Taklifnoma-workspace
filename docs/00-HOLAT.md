@@ -187,3 +187,5 @@ Oybek loyihani to'liq boshqarishni Opus'ga topshirdi ("o'zing bilib-bilib ishni 
   - §2.6: dev server va dev DB uchun ruxsat;
   - §6.7: parallel worktree'lar uchun merge tartibi;
   - workspace `.gitignore` ga `/code-api/` qo'shildi.
+- [x] T-012 (tema, presetlar, shriftlar, ornamentlar) va T-020 (API poydevori: EF Core, sxema, .NET validator, auditoriya filtri) promptlari yozildi.
+- [ ] T-012 (frontend, `code/`) va T-020 (backend, `code-api/`) Sonnet subagent'larida **parallel** ishga tushirildi.
