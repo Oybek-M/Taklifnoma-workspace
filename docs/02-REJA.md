@@ -664,12 +664,26 @@ Usullar: lazy hydration (`hydrate-on-visible`, `hydrate-never`), bo'limlar alohi
    - T-055 RSVP ro'yxati va tilaklar moderatsiyasi.
 4. **Public va deploy:** T-030 public SSR, T-040 deploy, T-041 statik zaxira.
 
-**Muddatlar (maqsad):**
-- **15–20 okt:** T-010…T-013 va T-020.
-- **20–27 okt:** T-014, T-021…T-024, T-030 va **T-040**. ~27-oktabrda public sahifa jonli bo'ladi.
-- **27-okt – 7-noy:** T-050…T-055. **E1 (~7-noy):** Oybek editor orqali taklifnoma yasab, publish qila oladi.
-- **7–17-noy:** Oybek taklifnomani yasaydi. Real qurilmalar matritsasi, backup/restore mashqi va tuzatishlar.
+**Muddatlar** (2026-10-15 da Oybekning so'rovi bilan qisqartirildi):
+
+Ikki trek parallel ishlaydi: **frontend** `code/` papkasida, **backend** alohida git worktree'da. Har kuni 2 ta Gemini sessiyasi ishlaydi, review o'sha kuni bo'ladi.
+
+| Sana | Frontend treki | Backend treki |
+|---|---|---|
+| 15–17 okt | T-010, T-011, T-012 | T-020 |
+| 18–20 okt | T-013, T-014 | T-021, T-022 |
+| 21–23 okt | T-051 | T-023, T-024, T-050 |
+| 24–26 okt | T-052, T-053 | T-030, T-040 → public sahifa ~26-okt jonli |
+| 27–28 okt | T-054 | T-055 → **E1 ~28-okt**: editor tayyor |
+
+- **29-okt – 10-noy:** Oybek taklifnomani yasaydi. Real qurilmalar testi, backup/restore mashqi va tuzatishlar bo'ladi. Bu vaqtning bir qismi zaxira.
 - **20-noy:** yuborish.
+- Bitta sessiya bilan ishlansa, E1 ~3-noyabrga suriladi.
+
+**Doirani qisqartirish** (taklifnomada rasm yo'q):
+- T-014 galereyasiz bajariladi.
+- T-024 faqat audio bilan. Rasm pipeline'i (NetVips) keyinga suriladi.
+- OG rasm matn va ornamentdan generatsiya qilinadi (`nuxt-og-image`, MIT), T-030 da.
 
 **To'ydan keyinga yoki parallel ishga suriladi:**
 - Google va Telegram login, ochiq ro'yxatdan o'tish;

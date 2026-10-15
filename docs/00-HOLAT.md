@@ -35,7 +35,18 @@ To'y va boshqa marosimlar uchun elektron taklifnoma **generatori** (SaaS). Har b
 - [ ] **T-003** (`pnpm verify` va review tuzatishlari) tayyor, Gemini'da ishga tushiriladi.
 - [ ] **T-004** (GitHub CI) to'xtatib qo'yilgan, Actions yoqilsa ishga tushadi.
 - [x] H1 promptlari boshlandi (2026-10-15): **T-010** (hujjat sxemasi) va **T-011** (matn, sana va link util'lari) tayyor. H1 yo'l xaritasi `tasks/README.md` da.
-- [ ] **Gemini'da ishga tushirish tartibi:** T-003 → T-010 → T-011 (ular hozir bajarilmoqda). Keyin Opus review qiladi va T-012/T-013/T-020 ni yozadi.
+- [x] **T-003 bajarildi va review'dan o'tdi** (2026-10-15).
+  - `pnpm verify` 14 qadamdan iborat. Barcha qadamlar har safar yuradi, oxirida xulosa chiqadi. Gate yiqilishi ham isbotlangan.
+  - Faqat gitleaks qadami o'tkazib yuborilmoqda, chunki u o'rnatilmagan. Ixtiyoriy: `winget install Gitleaks.Gitleaks`.
+  - T-002 branch'i tozalangan.
+- [ ] **T-010** Gemini'da bajarilmoqda, undan keyin **T-011**.
+- [ ] **Keyingi sessiyada (Opus):**
+  1. T-010 va T-011 review.
+  2. `AGENTS.md` ni yangilash:
+     - §2.6: UI tekshiruvi uchun dev server ruxsati;
+     - §6.7: parallel treklar uchun merge tartibi: `fetch` → `rebase origin/main` → `verify` → `reset --soft origin/main` → commit → `push origin HEAD:main`, rad etilsa takrorlanadi.
+  3. T-012, T-013 va T-020 promptlarini yozish. T-020 backend treki uchun alohida worktree'da ishlaydi: `git -C code worktree add ../code-api`, workspace `.gitignore` ga `/code-api/` qo'shiladi.
+  4. Muddatlar qisqartirilgan, E1 ~28-okt (02-REJA §22.1).
 - [x] **DNS** (`taklif`, `app.taklif` → 109.199.108.248) qo'shildi va tekshirildi (2026-10-15).
 - [x] **To'y ma'lumotlari** `private/toy-malumotlari.md` da (git'ga tushmaydi).
   - Bitta tadbir: nahor oshi, uyda. Link `taklif.2007.uz/umrbek`. Faqat uz-Latn.

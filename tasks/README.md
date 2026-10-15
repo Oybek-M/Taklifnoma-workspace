@@ -19,12 +19,15 @@ Har bir `T-xxx-*.md` fayli implementator model uchun to'liq, mustaqil prompt. Pr
 |---|---|---|---|---|---|
 | T-001 | Code repo skeleti (monorepo, Nuxt×2, kit, .NET 10, compose, hook'lar, GitHub) | H0 | Sonnet 5.5 · High | — | ✅ **bajarildi**, review o'tdi (2026-10-15) |
 | T-002 | CI (GitHub Actions), litsenziya va secret tekshiruvi, Dependabot, xUnit v3 | H0 | Gemini 3.8 Flash | T-001 | ✅ **bajarildi**, review o'tdi (2026-10-15). CI hali GitHub'da ishlamagan: akkauntda Actions o'chiq |
-| T-003 | Lokal tekshiruv darvozasi `pnpm verify` (Actions'siz rejim) + Dependabot compose va SPDX tuzatishlari | H0 | Gemini 3.8 Flash | T-002 | **tayyor**, hozir ishga tushirish mumkin |
+| T-003 | Lokal tekshiruv darvozasi `pnpm verify` (Actions'siz rejim) + Dependabot compose va SPDX tuzatishlari | H0 | Gemini 3.8 Flash | T-002 | ✅ **bajarildi**, review o'tdi (2026-10-15) |
 | T-004 | GitHub CI: gitleaks butun tarix bo'yicha va CI'ning birinchi haqiqiy ishga tushishi | H0 | Gemini 3.8 Flash | T-003, **Actions yoqilgan bo'lishi** | ⏸ to'xtatib qo'yilgan, Actions yoqilishini kutadi |
 | T-010 | Hujjat sxemasi v1 (Zod 4), semantik validatsiya, JSON Schema eksporti, auditoriya filtri, golden hujjatlar | H1 | Gemini 3.8 Flash (yoki Sonnet 5.5 · High) | T-003 | **tayyor** |
 | T-011 | Kit util'lari: transliteratsiya, sana (Toshkent), bog'lamalar, xarita va kalendar (`.ics`) | H1 | Gemini 3.8 Flash | T-010 | **tayyor** |
 
-**Editor-first yo'l xaritasi** (qayta rejalash 2026-10-15, `docs/02-REJA.md` §22.1). Vazifalar oldingisining review'idan keyin yoziladi. Maqsad: **E1 ~7-noyabr**, yuborish **20-noyabr**.
+**Editor-first yo'l xaritasi** (qayta rejalash 2026-10-15, `docs/02-REJA.md` §22.1). Vazifalar oldingisining review'idan keyin yoziladi.
+- Maqsad: **E1 ~28-oktabr**, yuborish **20-noyabr**.
+- Frontend va backend treklari parallel ishlaydi.
+- T-014 galereyasiz, T-024 faqat audio bilan bajariladi.
 
 | ID | Vazifa | Bog'liqlik |
 |---|---|---|
