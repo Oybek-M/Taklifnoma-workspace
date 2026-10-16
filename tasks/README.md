@@ -35,7 +35,7 @@ Har bir `T-xxx-*.md` fayli implementator model uchun to'liq, mustaqil prompt. Pr
 | T-013 | `defineSection` registri (inspector uchun maydon ta'riflari bilan), `InvitationRenderer`, cover, musiqa pleyeri, statik bo'limlar | T-011, T-012 |
 | T-014 | Interaktiv bo'limlar: RSVP formasi, tilaklar devori, galereya. API klienti tashqaridan beriladi | T-013 |
 | T-020 ✅ | API poydevori: EF Core, migratsiyalar, hujjat validatsiyasi va auditoriya filtri (.NET port, o'sha fixture'lar bilan) | T-010 |
-| T-021 | Auth MVP: email+parol, faqat taklif bo'yicha, super-admin seed, cookie, antiforgery, rate limit | T-020 |
+| T-021 ✅ | Auth MVP: email+parol, faqat taklif bo'yicha, super-admin seed, cookie, antiforgery, rate limit | T-020 |
 | T-022 | Invitations API: yaratish, slug, draft autosave (`If-Match`), publish/unpublish, versiyalar, public snapshot | T-021 |
 | T-023 | RSVP va tilaklar API: public yozish (rate limit, honeypot), egasi uchun ro'yxat va moderatsiya | T-022 |
 | T-024 | Media: rasm (NetVips variantlari) va audio upload, egasi tekshiruvi | T-021 |

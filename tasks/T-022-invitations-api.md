@@ -57,6 +57,12 @@
 - **Registry is mandatory:** if the embedded `registry.v1.json` is missing, the app must fail at startup outside tests, instead of silently turning the id checks off. Add a test that the context loads with the 4 preset ids.
 - **Concurrency:** the draft update is a single SQL `UPDATE … WHERE id = @id AND draft_revision = @expected`; zero rows affected → 409. Do not read and then write.
 
+## 2a. Review follow-ups from T-021 (small; do them first, with their own commit `fix(api): harden auth review follow-ups`)
+
+1. **Origin check:** `CsrfProtectionMiddleware` compares only the host. Compare scheme + host + port with the request (`Request.Scheme`, `Request.Host`). This happens after `UseForwardedHeaders`, so the scheme is correct behind Nginx. Add tests for a different port and for `http` vs `https`.
+2. **Timing:** login with an unknown email returns without hashing, so response time reveals whether an account exists. On the unknown-email path, run one dummy `PasswordHasher.VerifyHashedPassword` against a static hash, so both paths cost about the same.
+3. **Banned users:** a user with `Status = Banned` cannot log in. Return the same 401 as for wrong credentials and audit it with outcome `banned`. Also add a cookie `OnValidatePrincipal` check that signs out a banned user. Test both.
+
 ## 3. Public endpoint (`/api/public/invitations/{slug}`, anonymous)
 
 - **Lookup by slug:**

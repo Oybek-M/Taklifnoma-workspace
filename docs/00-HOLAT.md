@@ -220,3 +220,12 @@ Oybek loyihani to'liq boshqarishni Opus'ga topshirdi ("o'zing bilib-bilib ishni 
   - JsonSchema.Net 8.0.5 da mahkamlangan (MIT). Allowlist'ga `PostgreSQL` litsenziyasi qo'shildi (Npgsql uchun, ruxsat beruvchi litsenziya).
   - Eslatma (keyingi task uchun): `registry.v1.json` topilmasa id tekshiruvlari jim o'chib qoladi. T-022 da Production'da registry majburiy bo'lsin, aks holda ishga tushish xato bersin.
   - Keyingi qadam: T-021 (auth) Gemini'da, `code-api/` da.
+- [x] **T-021 qabul qilindi** (Opus security review, 2026-10-16). `origin/main` = `0b80af7`.
+  - Hisobotga ko'ra: 28 ta unit + 18 ta Db testi; verify PASSED.
+  - Tekshirilganlar: cookie atributlari, redirect yo'qligi, CSRF header + Origin, ForwardedHeaders (faqat loopback), IP bo'yicha rate limit, lockout'da 423 + `Retry-After`, seed parolni log qilmaydi, email audit'ga SHA-256 xesh sifatida yoziladi.
+  - AI izi yo'q.
+  - Kichik follow-up'lar T-022 §2a ga qo'shildi (blok emas):
+    - Origin tekshiruvi scheme + port ni ham solishtirsin;
+    - noma'lum email bilan login'da timing orqali hisob borligi bilinmasin;
+    - Banned foydalanuvchi kira olmasin.
+  - Keyingi qadam: T-022 Gemini'da, `code-api/` da.
