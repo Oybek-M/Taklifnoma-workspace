@@ -337,3 +337,4 @@ Oybek loyihani to'liq boshqarishni Opus'ga topshirdi ("o'zing bilib-bilib ishni 
   - Blok 1 (davomi): glif testi faqat kenglik > 0 ni tekshiradi, shuning uchun tofu bo'lsa ham o'tib ketadi.
   - Blok 2: yuqoridagi yorliq va asosiy qator bir xil (tadbir sarlavhasi); ismlar chiqmaydi. ASCII `'` ham qolgan.
   - Tuzatish uchun **T-030b** yozildi.
+- [x] T-051 (editor yadrosi: Pinia+immer patch-undo, autosave If-Match/409/oflayn IndexedDB, canvas, bo'limlar ro'yxati) prompti yozildi.
