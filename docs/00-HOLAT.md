@@ -321,3 +321,13 @@ Oybek loyihani to'liq boshqarishni Opus'ga topshirdi ("o'zing bilib-bilib ishni 
     3. Nginx kesh kaliti `?to=` ni ham o'z ichiga oladi.
     4. `location` ichidagi `add_header` server darajasidagi HSTS'ni o'chirib yuboradi.
   - VPS buyruqlari T-040a tugagandan keyin bajariladi; ro'yxat o'sha hisobotda bo'ladi.
+- [x] **T-040a qabul qilindi** (Opus review, 2026-10-16). `origin/main` = `2a74912`.
+  - Hisobotga ko'ra Nginx proxy orqali ham 206 javob olingan.
+  - Tekshirilganlar:
+    - `/media` API orqali proxy qilinadi;
+    - `name: taklifnoma`;
+    - `proxy_cache_key` ga `to` kirmaydi;
+    - xavfsizlik header'lari bitta `include` fayldan.
+  - **Opus review tuzatishi (o'zim qildim):** Gemini header fayli `/etc/nginx/conf.d/` ga o'rnatilishini yozgan edi. U papka http darajasida **barcha saytlarga** (iBOS ham) qo'llanadi. Fayl `/etc/nginx/snippets/` ga ko'chirildi. `26bd71b fix(deploy): install nginx security headers as a snippet`, verify PASSED.
+  - VPS buyruqlari ro'yxati: `tasks/reports/T-040a.md` §3 (yo'li tuzatilgan).
+  - Repo private, shuning uchun `git clone` dan oldin VPS'da read-only deploy key kerak.
