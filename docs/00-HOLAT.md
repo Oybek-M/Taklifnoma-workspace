@@ -306,3 +306,18 @@ Oybek loyihani to'liq boshqarishni Opus'ga topshirdi ("o'zing bilib-bilib ishni 
   - AI izi yo'q.
   - **Muammo:** statik per-preset OG rasmlarga namunadagi ismlar yozilib qolgan, shuning uchun har bir taklifnoma Telegram'da "Jasur va Dilnoza" bo'lib ko'rinadi. Tuzatish uchun **T-030a** yozildi: har bir taklifnomaning OG rasmi uning o'z hujjatidan chiziladi (`@napi-rs/canvas`), glyph testi bilan.
   - T-040 review'ida tekshiriladi: Nginx `proxy_cache_key` ga `to` kirmasligi kerak.
+- [x] **T-040 qabul qilindi, tuzatish bilan** (Opus review, 2026-10-16). `origin/main`: `cc06084` (ffmpeg follow-up'lari) va `b17c3e1`.
+  - To'g'ri qilinganlar:
+    - portlar faqat `127.0.0.1` ga bog'langan; DB porti tashqariga chiqmaydi;
+    - `internal: true` tarmog'i, memory limit'lar, watchtower o'chirilgan;
+    - konteynerlar root bo'lmagan foydalanuvchi bilan ishlaydi;
+    - migratsiya alohida `--migrate` qadamida;
+    - secret'lar git'da yo'q (faqat `.example` fayllar);
+    - `nginx -t` o'tdi; lokal smoke test o'tdi.
+  - AI izi yo'q.
+  - **Real deploy'da sinadigan muammolar → T-040a:**
+    1. Nginx Docker volume papkasini (`/var/lib/docker/volumes`, root 700) o'qiy olmaydi, shuning uchun musiqa ishlamaydi. Yechim: `/media` API orqali proxy qilinadi.
+    2. Compose'da `name:` yo'q, shuning uchun runbook'dagi qo'lda yoziladigan buyruqlar boshqa loyihaga tegadi.
+    3. Nginx kesh kaliti `?to=` ni ham o'z ichiga oladi.
+    4. `location` ichidagi `add_header` server darajasidagi HSTS'ni o'chirib yuboradi.
+  - VPS buyruqlari T-040a tugagandan keyin bajariladi; ro'yxat o'sha hisobotda bo'ladi.
