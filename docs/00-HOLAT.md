@@ -272,3 +272,15 @@ Oybek loyihani to'liq boshqarishni Opus'ga topshirdi ("o'zing bilib-bilib ishni 
     - deadline: Toshkent vaqti bilan shu kunning oxirigacha.
   - AI izi yo'q.
   - Kichik follow-up T-024 §0a ga qo'shildi: CSV escape tab va CR belgilarini ham qamrasin; `+998…` telefon raqamlari escape qilinmasin.
+- [x] **T-024 qabul qilindi** (Opus security review, 2026-10-16). `origin/main`: `ea5f664` (CSV follow-up) va `7cb2971`.
+  - Hisobotga ko'ra 146 ta test, 0 ta skip (ffmpeg o'rnatilgan); verify PASSED.
+  - Tekshirilganlar:
+    - ffmpeg/ffprobe `ArgumentList` bilan chaqiriladi;
+    - transcode timeout'da jarayon daraxti kill qilinadi; parallel job'lar soni 2 tagacha (`SemaphoreSlim(2)`);
+    - blob kaliti qat'iy regex bilan tekshiriladi va `GetFullPath` root ichida qolishi kerak;
+    - `/media` javoblari: `nosniff`, `immutable`, Range qo'llanadi.
+  - AI izi yo'q.
+  - Kichik follow-up'lar (T-040 ga):
+    - ffprobe timeout'ida ham jarayon kill qilinsin;
+    - `Media:FfmpegPath` config override qo'shilsin;
+    - Docker image'da ffmpeg bo'lsin, konteynerdan tashqi tarmoqqa chiqib bo'lmasin.
