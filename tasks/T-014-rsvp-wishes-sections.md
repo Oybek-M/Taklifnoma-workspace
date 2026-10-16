@@ -21,6 +21,23 @@
    - the renderer package from T-013 (the section registry, `services` prop, `ui-strings.ts`).
 3. **Prepare:** `git -C code switch main && git -C code pull --ff-only`, check that `verify` passes, then `git -C code switch -c task/T-014-rsvp-wishes`.
 
+## 0a. Review follow-up from T-013a (do first, own commit `fix(kit): fix envelope seal layout`)
+
+The envelope seal is broken on the cover (see `tasks/reports/img/T-013/*-cover.png`):
+
+1. **Monogram wraps.** "A & M" breaks onto two lines inside the seal. Fix:
+   - render initials as `A·M`, or as two letters with a thin separator;
+   - add `white-space: nowrap`;
+   - size the font relative to the seal (about 38% of its diameter);
+   - make the seal 56px.
+2. **The seal overlaps text.** In `zamonaviy` (no ornament) it covers the guest name, and in `oltin-islimi` the ornament line runs through it. Fix:
+   - anchor the seal at the flap tip;
+   - reserve space below it in the card content (`padding-top` ≥ seal radius + 16px);
+   - place the ornament **below** the seal, never on the same line.
+3. **Guard.** Extend the screenshot guard: on the cover, assert that the seal's bounding box does not intersect the guest-name or names element.
+
+Regenerate the 4 cover screenshots into `tasks/reports/img/T-013/`.
+
 ## 1. Services contract (renderer package)
 
 Define it in TypeScript and export it:

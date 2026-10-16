@@ -256,3 +256,9 @@ Oybek loyihani to'liq boshqarishni Opus'ga topshirdi ("o'zing bilib-bilib ishni 
 - [x] T-024 (audio upload, ffmpeg, IBlobStore) prompti yozildi. (Oybek yo'q paytda; T-013a/T-023 hisobotlari kuzatilmoqda.)
 - [x] T-030 (public SSR, OG, .ics, kesh/CSP) prompti yozildi.
 - [x] T-050 (studio shell: login, ro'yxat, yaratish; dev proxy changeOrigin=false) prompti yozildi.
+- [x] **T-013 + T-013a qabul qilindi** (Opus review, 2026-10-16). `origin/main` = `ab788be`.
+  - Hydration'dan keyingi oq sahifa xatosi tuzatildi.
+  - Skrinshot guard ishlaydi (`ok … colors=N`). 9 ta skrinshotni ko'rib chiqdim, sahifa to'liq ko'rinadi.
+  - Apostroflar ʻ ga o'tkazildi. Emoji o'rniga SVG ikonkalar. Landmark takrori yo'q.
+  - AI izi yo'q.
+  - Qolgan kamchilik (T-014 §0a ga qo'shildi): konvert muhridagi "A & M" ikki qatorga bo'linadi va `zamonaviy` presetida mehmon ismining ustiga chiqib qoladi.
