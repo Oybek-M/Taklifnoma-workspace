@@ -33,10 +33,11 @@ Har bir `T-xxx-*.md` fayli implementator model uchun to'liq, mustaqil prompt. Pr
 |---|---|---|
 | T-012 ✅ | Tema token'lari → CSS o'zgaruvchilari, 4 ta preset, shrift registri (Fontsource, qamrov testi), 2 ta ornament | T-010 |
 | T-013 | `defineSection` registri (inspector uchun maydon ta'riflari bilan), `InvitationRenderer`, cover, musiqa pleyeri, statik bo'limlar | T-011, T-012 |
+| T-013a | T-013 review tuzatishlari: hydration'dan keyin oq sahifa, skrinshot himoyasi, SVG ikonkalar, konvert | T-013 |
 | T-014 | Interaktiv bo'limlar: RSVP formasi, tilaklar devori, galereya. API klienti tashqaridan beriladi | T-013 |
 | T-020 ✅ | API poydevori: EF Core, migratsiyalar, hujjat validatsiyasi va auditoriya filtri (.NET port, o'sha fixture'lar bilan) | T-010 |
 | T-021 ✅ | Auth MVP: email+parol, faqat taklif bo'yicha, super-admin seed, cookie, antiforgery, rate limit | T-020 |
-| T-022 | Invitations API: yaratish, slug, draft autosave (`If-Match`), publish/unpublish, versiyalar, public snapshot | T-021 |
+| T-022 ✅ | Invitations API: yaratish, slug, draft autosave (`If-Match`), publish/unpublish, versiyalar, public snapshot | T-021 |
 | T-023 | RSVP va tilaklar API: public yozish (rate limit, honeypot), egasi uchun ro'yxat va moderatsiya | T-022 |
 | T-024 | Media: rasm (NetVips variantlari) va audio upload, egasi tekshiruvi | T-021 |
 | T-030 | Public SSR `/<slug>`: OG, `noindex`, swr kesh, 404, `.ics` route | T-013, T-022 |

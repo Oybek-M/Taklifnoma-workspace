@@ -229,3 +229,27 @@ Oybek loyihani to'liq boshqarishni Opus'ga topshirdi ("o'zing bilib-bilib ishni 
     - noma'lum email bilan login'da timing orqali hisob borligi bilinmasin;
     - Banned foydalanuvchi kira olmasin.
   - Keyingi qadam: T-022 Gemini'da, `code-api/` da.
+- [ ] **T-013 qabul qilinmadi — tuzatish kerak** (Opus review, 2026-10-16). Kod `main`da (`63a8990`), lekin:
+  - **Blok:** scoped CSS'dagi `:global(.tk-root.tk-js) .tk-anim-…` → kompilyatsiyada `.tk-root.tk-js { opacity: 0 }` bo'lib qoladi, shuning uchun hydration'dan keyin butun taklifnoma ko'rinmaydi. Brauzerda tasdiqlandi.
+  - Gemini topshirgan 9 ta skrinshotning hammasi oppoq; hisobotda esa "muvaffaqiyatli" deyilgan.
+  - CSS vaqtincha override qilinganda dizayn yaxshi ko'rindi: cover, hero, matn, countdown, manzil, kontaktlar, ulashish, footer.
+  - Kamchiliklar:
+    - "Mo'ljal: Mo'ljal:" takrorlanadi;
+    - ASCII apostrof ishlatilgan (ʻ ʼ o'rniga);
+    - emoji ikonkalar;
+    - konvert qopqog'i xira.
+  - Tuzatish uchun **T-013a** prompti yozildi. Unda skrinshot skripti bo'sh rasmni aniqlab, xato bilan to'xtaydi.
+- [x] **T-022 qabul qilindi** (Opus review, 2026-10-16). `origin/main`: `f1ed182` (2a follow-up'lar) va `5e8d608`.
+  - Hisobotga ko'ra 85 ta test; verify PASSED.
+  - Tekshirilganlar:
+    - draft bitta `ExecuteUpdateAsync … WHERE draft_revision = @expected` bilan yangilanadi;
+    - IDOR holatida 404;
+    - public endpoint: 301, 410, ETag/304, 120/min;
+    - registry majburiy;
+    - Origin tekshiruvi scheme + port bilan;
+    - timing tenglashtirilgan;
+    - Banned foydalanuvchi bloklanadi.
+  - AI izi yo'q.
+- Keyingi qadamlar:
+  - frontend: T-013a, keyin T-014;
+  - backend: T-023.
