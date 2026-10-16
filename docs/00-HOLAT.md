@@ -207,3 +207,16 @@ Oybek loyihani to'liq boshqarishni Opus'ga topshirdi ("o'zing bilib-bilib ishni 
   - Drift testi bor. AI izi yo'q.
   - Kichik eslatma (blok emas): ornamentlar oddiyroq geometrik. T-013 skrinshotlaridan keyin kerak bo'lsa boyitiladi.
   - Keyingi qadam: T-013 (renderer) Gemini'da.
+- [x] **T-020 qabul qilindi** (Opus review, 2026-10-16). `origin/main` = `dd25132`.
+  - Unit testlar: 28/28, qayta ishga tushirib tekshirildi. Db testlari: 5 ta (hisobotdagi verify natijasi).
+  - Spec bo'yicha tekshirilganlar:
+    - `RequireFormatValidation = true`;
+    - schema kit'dan link qilingan, nusxa olinmagan;
+    - `testCtx` kit bilan bir xil;
+    - AuditEvent append-only;
+    - reserved slug seed;
+    - `dotnet-ef` local tool.
+  - AI izi yo'q.
+  - JsonSchema.Net 8.0.5 da mahkamlangan (MIT). Allowlist'ga `PostgreSQL` litsenziyasi qo'shildi (Npgsql uchun, ruxsat beruvchi litsenziya).
+  - Eslatma (keyingi task uchun): `registry.v1.json` topilmasa id tekshiruvlari jim o'chib qoladi. T-022 da Production'da registry majburiy bo'lsin, aks holda ishga tushish xato bersin.
+  - Keyingi qadam: T-021 (auth) Gemini'da, `code-api/` da.
