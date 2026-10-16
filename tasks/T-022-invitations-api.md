@@ -54,6 +54,7 @@
 **Notes:**
 - `publicUrl` = `{Public:BaseUrl}/{slug}`. `Public:BaseUrl` comes from configuration; in Development it is `http://localhost:3000`.
 - Use DTO records and a small hand-written or Mapperly mapping. Keep controllers thin and put the logic in `InvitationService`.
+- **Registry is mandatory:** if the embedded `registry.v1.json` is missing, the app must fail at startup outside tests, instead of silently turning the id checks off. Add a test that the context loads with the 4 preset ids.
 - **Concurrency:** the draft update is a single SQL `UPDATE … WHERE id = @id AND draft_revision = @expected`; zero rows affected → 409. Do not read and then write.
 
 ## 3. Public endpoint (`/api/public/invitations/{slug}`, anonymous)
