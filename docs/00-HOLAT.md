@@ -338,3 +338,27 @@ Oybek loyihani to'liq boshqarishni Opus'ga topshirdi ("o'zing bilib-bilib ishni 
   - Blok 2: yuqoridagi yorliq va asosiy qator bir xil (tadbir sarlavhasi); ismlar chiqmaydi. ASCII `'` ham qolgan.
   - Tuzatish uchun **T-030b** yozildi.
 - [x] T-051 (editor yadrosi: Pinia+immer patch-undo, autosave If-Match/409/oflayn IndexedDB, canvas, bo'limlar ro'yxati) prompti yozildi.
+
+## ⏸ PAUZA — 2026-10-17 (session-limit; Oybek buyrug'i bilan)
+
+**Qabul qilingan tasklar:**
+- T-012, T-013/T-013a, T-014, T-020, T-021, T-022, T-023, T-024 va T-030 — ✅.
+- T-040 ✅, T-040a ✅. Opus o'zi `26bd71b` bilan tuzatdi: header'lar `snippets/` ga.
+- T-030a ❌ → T-030b ga topshirildi.
+
+**Hozir yarimta qolgan ish — T-030b (OG rasm: kirill tofu va matn bloklari):**
+- `code/` branch `task/T-030b-og-glyphs` da, **commit qilinmagan** o'zgarishlar bor:
+  - `og-renderer.ts`, `og-renderer.test.ts`, `kit/src/og.ts`, `apps/public/package.json`, `pnpm-lock.yaml`.
+- Workspace'da `tasks/reports/img/T-030a/*` ham yarim qayta generatsiya qilingan; ular **commit qilinmagan**. Bu Gemini'ning tugallanmagan ishi.
+- Davom ettirish: Gemini'ga T-030b ni shu branch'dan davom ettirishni ayting ("do NOT switch to main, continue on task/T-030b-og-glyphs, finish §1–§6"). Keyin Opus review: `og-cyrillic.jpg` da tofu bo'lmasligi shart.
+
+**Navbat (hammasining prompti tayyor):**
+- frontend: T-030b → T-050 (studio shell) → T-051 (editor yadrosi) → T-052…T-055 (promptlari hali yozilmagan);
+- backend: hozircha bo'sh.
+
+**VPS deploy:**
+- buyruqlar `tasks/reports/T-040a.md` §3 da;
+- avval GitHub'da read-only deploy key qo'shiladi;
+- buyruqlarni Oybekning o'zi ishga tushiradi, T-050 dan keyin qilish tavsiya etiladi.
+
+**Muddat (§22.1):** E1 (editor tayyor) ~28-okt. Taklifnomalar 20-noyabrda yuboriladi.
