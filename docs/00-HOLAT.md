@@ -294,3 +294,4 @@ Oybek loyihani to'liq boshqarishni Opus'ga topshirdi ("o'zing bilib-bilib ishni 
     - forma label'lari bir xil tekislanmagan;
     - tilak kartochkasida sana chetdan chiqib ketadi;
     - overflow guard qo'shilsin.
+- [x] T-040 (deploy fayllari + runbook; VPS buyruqlarini faqat Oybek ishga tushiradi) prompti yozildi. T-024 follow-up'lari shu task'ning §1 ida.
