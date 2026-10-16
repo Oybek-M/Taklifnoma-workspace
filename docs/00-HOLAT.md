@@ -295,3 +295,14 @@ Oybek loyihani to'liq boshqarishni Opus'ga topshirdi ("o'zing bilib-bilib ishni 
     - tilak kartochkasida sana chetdan chiqib ketadi;
     - overflow guard qo'shilsin.
 - [x] T-040 (deploy fayllari + runbook; VPS buyruqlarini faqat Oybek ishga tushiradi) prompti yozildi. T-024 follow-up'lari shu task'ning §1 ida.
+- [x] **T-030 qabul qilindi, bitta istisno bilan** (Opus review, 2026-10-16). `origin/main`: `0f53aa8` (T-014 polish) va `3546fd2`.
+  - Hisobotga ko'ra 378 ta test; verify PASSED.
+  - Tekshirilganlar:
+    - `to` kesh kalitidan olib tashlanadi, mehmon ismi faqat client tomonda (`onMounted`) qo'yiladi, shuning uchun bir mehmonning ismi boshqasiga kesh orqali o'tib ketmaydi;
+    - `.ics` RFC 5545 bo'yicha;
+    - CSP va xavfsizlik header'lari;
+    - 404/410/301/503 sahifalari.
+  - T-014 polish: forma va tilak kartochkalari tuzatildi (skrinshotda ko'rildi).
+  - AI izi yo'q.
+  - **Muammo:** statik per-preset OG rasmlarga namunadagi ismlar yozilib qolgan, shuning uchun har bir taklifnoma Telegram'da "Jasur va Dilnoza" bo'lib ko'rinadi. Tuzatish uchun **T-030a** yozildi: har bir taklifnomaning OG rasmi uning o'z hujjatidan chiziladi (`@napi-rs/canvas`), glyph testi bilan.
+  - T-040 review'ida tekshiriladi: Nginx `proxy_cache_key` ga `to` kirmasligi kerak.
