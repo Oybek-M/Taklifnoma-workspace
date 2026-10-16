@@ -331,3 +331,9 @@ Oybek loyihani to'liq boshqarishni Opus'ga topshirdi ("o'zing bilib-bilib ishni 
   - **Opus review tuzatishi (o'zim qildim):** Gemini header fayli `/etc/nginx/conf.d/` ga o'rnatilishini yozgan edi. U papka http darajasida **barcha saytlarga** (iBOS ham) qo'llanadi. Fayl `/etc/nginx/snippets/` ga ko'chirildi. `26bd71b fix(deploy): install nginx security headers as a snippet`, verify PASSED.
   - VPS buyruqlari ro'yxati: `tasks/reports/T-040a.md` §3 (yo'li tuzatilgan).
   - Repo private, shuning uchun `git clone` dan oldin VPS'da read-only deploy key kerak.
+- [ ] **T-030a qabul qilinmadi** (Opus review, 2026-10-16). Kod `main`da (`ee65d4d`).
+  - Ishlayotgan qismlar: dinamik OG route, soxta ismli statik rasmlar o'chirildi, LRU kesh, header'lar.
+  - Blok 1: kirill matni butunlay "NO GLYPH" tofu bo'lib chiqadi (`og-cyrillic.jpg`). Ehtimoliy sabab: bir xil family nomi bilan 4 ta subset ro'yxatdan o'tkazilgan.
+  - Blok 1 (davomi): glif testi faqat kenglik > 0 ni tekshiradi, shuning uchun tofu bo'lsa ham o'tib ketadi.
+  - Blok 2: yuqoridagi yorliq va asosiy qator bir xil (tadbir sarlavhasi); ismlar chiqmaydi. ASCII `'` ham qolgan.
+  - Tuzatish uchun **T-030b** yozildi.
