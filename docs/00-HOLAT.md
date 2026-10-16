@@ -253,3 +253,4 @@ Oybek loyihani to'liq boshqarishni Opus'ga topshirdi ("o'zing bilib-bilib ishni 
 - Keyingi qadamlar:
   - frontend: T-013a, keyin T-014;
   - backend: T-023.
+- [x] T-024 (audio upload, ffmpeg, IBlobStore) prompti yozildi. (Oybek yo'q paytda; T-013a/T-023 hisobotlari kuzatilmoqda.)
