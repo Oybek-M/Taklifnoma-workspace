@@ -27,6 +27,10 @@
    - If they are missing, install with `winget install --id Gyan.FFmpeg -e --accept-source-agreements --accept-package-agreements`. If that is not possible, continue and follow the skip rule in §5.
    - Record which happened in the report.
 
+## 0a. Review follow-up from T-023 (small, own commit `fix(api): harden csv export`)
+
+In the RSVP CSV export, formula-injection escaping also has to cover cells that start with a tab (`\t`) or a carriage return (`\r`), per OWASP. Phone numbers are the exception: keep a leading `+` unescaped when the cell matches `^\+\d{7,15}$`, because those are numbers, not formulas. Add two tests.
+
 ## 1. Storage (`IBlobStore`)
 
 **Interface** in Application:

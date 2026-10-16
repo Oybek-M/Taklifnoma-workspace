@@ -262,3 +262,13 @@ Oybek loyihani to'liq boshqarishni Opus'ga topshirdi ("o'zing bilib-bilib ishni 
   - Apostroflar ʻ ga o'tkazildi. Emoji o'rniga SVG ikonkalar. Landmark takrori yo'q.
   - AI izi yo'q.
   - Qolgan kamchilik (T-014 §0a ga qo'shildi): konvert muhridagi "A & M" ikki qatorga bo'linadi va `zamonaviy` presetida mehmon ismining ustiga chiqib qoladi.
+- [x] **T-023 qabul qilindi** (Opus security review, 2026-10-16). `origin/main` = `6736b20`.
+  - Hisobotga ko'ra 104 ta test; verify PASSED.
+  - Tekshirilganlar:
+    - IP xesh HMAC-SHA256 bilan (`ip:invitationId`); Production'da kalit majburiy;
+    - edit token 32 bayt, faqat SHA-256 xeshi saqlanadi;
+    - public endpoint'lar `[Consumes("application/json")]` (boshqa turdagi so'rovga 415);
+    - CSV: UTF-8 BOM + formula escape;
+    - deadline: Toshkent vaqti bilan shu kunning oxirigacha.
+  - AI izi yo'q.
+  - Kichik follow-up T-024 §0a ga qo'shildi: CSV escape tab va CR belgilarini ham qamrasin; `+998…` telefon raqamlari escape qilinmasin.
