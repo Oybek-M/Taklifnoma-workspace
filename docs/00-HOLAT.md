@@ -284,3 +284,13 @@ Oybek loyihani to'liq boshqarishni Opus'ga topshirdi ("o'zing bilib-bilib ishni 
     - ffprobe timeout'ida ham jarayon kill qilinsin;
     - `Media:FfmpegPath` config override qo'shilsin;
     - Docker image'da ffmpeg bo'lsin, konteynerdan tashqi tarmoqqa chiqib bo'lmasin.
+- [x] **T-014 qabul qilindi** (Opus review, 2026-10-16). `origin/main`: `e0bb119` (muhr tuzatildi) va `e79fc35`.
+  - Kit testlari: 351/351 (hisobot).
+  - Muhr endi "A·M" ko'rinishida, bir qatorda, matnga tegmaydi (4 ta cover ko'rib chiqildi).
+  - RSVP va tilaklar formasi ishlaydi; foydalanuvchi matni uchun `v-html` ishlatilmagan.
+  - AI izi yo'q.
+  - Polish follow-up'lar T-030 §0a ga qo'shildi:
+    - skrinshotlarda xira "sharpa" matn bor;
+    - forma label'lari bir xil tekislanmagan;
+    - tilak kartochkasida sana chetdan chiqib ketadi;
+    - overflow guard qo'shilsin.

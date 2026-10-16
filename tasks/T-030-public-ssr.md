@@ -22,6 +22,25 @@
    - `T-024.md`, if it exists.
 2. Run `git -C code switch main && git -C code pull --ff-only` and `verify`. Then `git -C code switch -c task/T-030-public-ssr`.
 
+## 0a. Review follow-ups from T-014 (do first, own commit `fix(kit): polish rsvp and wishes layout`)
+
+See `tasks/reports/img/T-014/rsvp-form.png` and `wishes-list.png`.
+
+1. **Ghost text.**
+   - The screenshots show faint duplicate text: behind the name input, to the right of the party stepper, inside the phone input, and between the wish cards.
+   - Find the cause. It is probably another section or state bleeding through a translucent background, or the preview page stacking several states.
+   - Fix it in the renderer if it is a real rendering bug, or in `screenshot.mjs` or the preview page if it is a capture artefact.
+   - Explain the cause in the report.
+2. **Form alignment.**
+   - Labels are centered for some fields ("Ismingiz") and left-aligned for others ("Tilagingiz"). Make every form label, the character counter and the hint text left-aligned and consistent.
+   - The private checkbox is far from its label. Put the checkbox and the label inline, left-aligned, as one clickable `<label>`.
+3. **Wish card header.**
+   - The name wraps and the date overflows the card edge (third card). Stack the name above the date: the name on its own line (ellipsis after two lines), and the date below it in `--tk-color-muted`, as a short format ("18-okt").
+   - The message text is left-aligned, not centered.
+4. **Guard.** Extend the screenshot guard: no element inside a `.tk-section` may overflow its section horizontally. Check that `scrollWidth <= clientWidth` for each section.
+
+Regenerate the T-014 screenshots.
+
 ## 1. Data flow
 
 **Configuration.**
