@@ -373,3 +373,4 @@ Oybek loyihani to'liq boshqarishni Opus'ga topshirdi ("o'zing bilib-bilib ishni 
 - [x] T-025 (draft preview link + Telegram bildirishnoma) prompti yozildi — backend treki uchun.
 - [x] T-052 (inspector: tadbir/joy/xarita-link parser/RSVP + registrdan avtomatik forma) prompti yozildi.
 - [x] T-053 (tema paneli: preset/rang+kontrast/shrift/ornament; musiqa paneli: upload progress, startAt/volume/loop) prompti yozildi.
+- [x] T-054 (publish oynasi, ulashish+QR+shaxsiy havolalar, draft sahifa, JSON rejimi) va T-055 (RSVP ro'yxati, tilaklar moderatsiyasi, Telegram sozlamasi) promptlari yozildi. Endi E1 gacha bo'lgan barcha promptlar tayyor.

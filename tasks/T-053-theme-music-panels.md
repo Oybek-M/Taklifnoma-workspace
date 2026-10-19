@@ -23,7 +23,7 @@
 
 1. **Presets:**
    - a grid of the 4 presets, each card showing a mini preview (color swatches plus the display font name rendered in that font);
-   - clicking one applies `createThemeFromPreset(id)` **but keeps** any font or color the user changed by hand? **No.** For simplicity, applying a preset replaces the whole theme, as **one** undo step labelled "Uslub: <preset>". Document this.
+   - clicking one applies `createThemeFromPreset(id)` and **replaces the whole theme**, including any colors or fonts the user changed by hand, as **one** undo step labelled "Uslub: <preset>". Document this.
 2. **Colors.** Six pickers: bg, surface, text, muted, primary, onPrimary.
    - Use a native `<input type="color">` plus a hex text input. Validate `#RRGGBB`.
    - **Live contrast badges** with `contrastRatio`:
