@@ -362,3 +362,11 @@ Oybek loyihani to'liq boshqarishni Opus'ga topshirdi ("o'zing bilib-bilib ishni 
 - buyruqlarni Oybekning o'zi ishga tushiradi, T-050 dan keyin qilish tavsiya etiladi.
 
 **Muddat (§22.1):** E1 (editor tayyor) ~28-okt. Taklifnomalar 20-noyabrda yuboriladi.
+
+## ▶ Davom — 2026-10-19
+- [x] **T-030a + T-030b qabul qilindi** (Opus review). `origin/main` = `53517bd`.
+  - Kirill tofu xatosi tuzatildi: har bir subset alohida alias bilan ro'yxatdan o'tkaziladi, canvas'da alias'lar fallback ro'yxati sifatida beriladi.
+  - Glif testi endi `.notdef` bilan pixel-diff qiladi, 7 ta shriftning hammasida.
+  - OG rasm: tepada tadbir turi, o'rtada ismlar ("Anvar & Laylo"); `ʻ` to'g'ri; kirill rasmi toza. Rasmlar ko'rib chiqildi.
+  - AI izi yo'q.
+- Keyingi qadam: frontend'da T-050 (studio shell), keyin T-051. T-052…T-055 promptlari yoziladi.
