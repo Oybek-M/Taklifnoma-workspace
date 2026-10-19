@@ -40,6 +40,7 @@ Har bir `T-xxx-*.md` fayli implementator model uchun to'liq, mustaqil prompt. Pr
 | T-022 ✅ | Invitations API: yaratish, slug, draft autosave (`If-Match`), publish/unpublish, versiyalar, public snapshot | T-021 |
 | T-023 ✅ | RSVP va tilaklar API: public yozish (rate limit, honeypot), egasi uchun ro'yxat va moderatsiya | T-022 |
 | T-024 ✅ | Media: audio upload (ffmpeg, MVP). Rasm keyinroq | T-021 |
+| T-025 | Draft preview havolasi (24 soat) + egasiga Telegram bildirishnomalari (RSVP, tilak) | T-023 |
 | T-030 ✅ | Public SSR `/<slug>`: OG, `noindex`, swr kesh, 404, `.ics` route | T-013, T-022 |
 | T-030a ✅ | Har bir taklifnoma uchun dinamik OG rasm (statik namuna rasmlari o'rniga) | T-030 |
 | T-030b ✅ | OG rasm: kirill "tofu" xatosi va matn bloklari | T-030a |

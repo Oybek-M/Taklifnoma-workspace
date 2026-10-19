@@ -370,3 +370,4 @@ Oybek loyihani to'liq boshqarishni Opus'ga topshirdi ("o'zing bilib-bilib ishni 
   - OG rasm: tepada tadbir turi, o'rtada ismlar ("Anvar & Laylo"); `ʻ` to'g'ri; kirill rasmi toza. Rasmlar ko'rib chiqildi.
   - AI izi yo'q.
 - Keyingi qadam: frontend'da T-050 (studio shell), keyin T-051. T-052…T-055 promptlari yoziladi.
+- [x] T-025 (draft preview link + Telegram bildirishnoma) prompti yozildi — backend treki uchun.
