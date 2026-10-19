@@ -371,3 +371,4 @@ Oybek loyihani to'liq boshqarishni Opus'ga topshirdi ("o'zing bilib-bilib ishni 
   - AI izi yo'q.
 - Keyingi qadam: frontend'da T-050 (studio shell), keyin T-051. T-052…T-055 promptlari yoziladi.
 - [x] T-025 (draft preview link + Telegram bildirishnoma) prompti yozildi — backend treki uchun.
+- [x] T-052 (inspector: tadbir/joy/xarita-link parser/RSVP + registrdan avtomatik forma) prompti yozildi.
